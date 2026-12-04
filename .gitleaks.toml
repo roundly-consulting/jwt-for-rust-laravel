@@ -1,0 +1,11 @@
+# Test vectors, not credentials: the PHP twin's generated contract goldens (its committed test key pair,
+# test HMAC secrets and test tokens from jwt-for-laravel's ContractFixtures). Everything else in the repo
+# is still scanned with the default rules.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "JWT test vectors"
+paths = [
+  '''^tests/goldens/contract/[a-z0-9-]+\.json$''',
+]

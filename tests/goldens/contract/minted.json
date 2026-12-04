@@ -1,0 +1,119 @@
+{
+    "context": {
+        "now": 1700000000,
+        "issuer": "jwt-issuer",
+        "audience": "web",
+        "ttl": 900,
+        "challenge_ttl": 300,
+        "verify_ttl": 3600,
+        "service_name": "auth",
+        "service_issuer": "billing",
+        "service_ttl": 60
+    },
+    "tokens": [
+        {
+            "name": "access_full",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJvcmciOjQyLCJuYW1lIjoiXHUwMTdkb2ZpYSBcIlpcIiA8L3NjcmlwdD4gL3BhdGggXHUyNzEzIiwibmVzdGVkIjp7ImEiOlsxLDIuNSx0cnVlLG51bGxdLCJlbXB0eSI6W10sIm1hcCI6eyJ4IjoieSJ9fSwiaXNzIjoiand0LWlzc3VlciIsInNjb3BlIjoiYWNjZXNzIiwiZW1haWwiOiJhQGIudGVzdCIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJ0diI6MywicGVybWlzc2lvbnMiOlsicG9zdHMudmlldyIsInBvc3RzLmVkaXQiXSwic2lkIjoic2Vzcy0xIiwiYW1yIjpbInB3ZCIsIm90cCJdLCJhdXRoX3RpbWUiOjE2OTk5OTkwMDAsImF1ZCI6IndlYiIsInN1YiI6InVzZXItMSIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDA5MDAsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMSJ9.GFduDR_6NEjYJP0AUJUHZebiWtOOmEZxpsVJNZg_uaaQEMpQducxSC-SZwSuVMjzQYrx-p85_-_Y6XfelO8usmvWV2tct7ZmSF-3_BYiaciH4lHGBHOTV1yj755-vlAt8rr2ZjtuUIPnMOnNdjak51Z4xpgEgzuHJRKePLjaAsEDj8wnqkmVYw6uVCX92nXdgqX2p3GEBu021PpPtlGog1vZefP7flQNR9qL-KrnN2opjVnBtOnGpOe8e1I6lG69k-WYA6CV2_xsqgtKPH-FHe6-g68lzjBnkZWs7Wy7tAG9W2Pm56g_Ge1GSqSxHzEa4VzpIDgZipbhINkaCvfWjQ",
+            "jti": "00000000-0000-4000-8000-000000000001",
+            "expires_at": 1700000900,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"org\":42,\"name\":\"\\u017dofia \\\"Z\\\" </script> /path \\u2713\",\"nested\":{\"a\":[1,2.5,true,null],\"empty\":[],\"map\":{\"x\":\"y\"}},\"iss\":\"jwt-issuer\",\"scope\":\"access\",\"email\":\"a@b.test\",\"email_verified\":true,\"tv\":3,\"permissions\":[\"posts.view\",\"posts.edit\"],\"sid\":\"sess-1\",\"amr\":[\"pwd\",\"otp\"],\"auth_time\":1699999000,\"aud\":\"web\",\"sub\":\"user-1\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000900,\"jti\":\"00000000-0000-4000-8000-000000000001\"}"
+        },
+        {
+            "name": "access_minimal",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6bnVsbCwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJ0diI6MCwicGVybWlzc2lvbnMiOltdLCJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoiNDIiLCJpYXQiOjE3MDAwMDAwMDAsIm5iZiI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwOTAwLCJqdGkiOiIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDIiLCJzY29wZSI6ImFjY2VzcyJ9.Xc8aN4V0vqDhrY2vojGGajdCccf7fbyLnRnqdradCUJ2sXsoJoOcLIRy33scg6WN8Onz97MqHoOuUtZKscnC6PowwByZD8cqFUX2Tzm7qRO_PaZHpzy_R70oY4FC-4r6xHfNkItJ45cprGgx7My1Bbdm-ifotl7XP2aXaploDHOFw44DibrXfo0wjS6BuputWJiPNQLN7utBJqstPGmvIHtmCRzPohcNks-g6O4ICbjtn4P9mgsig2F17N_22u-f0snSimfXCWm3MkhBOlzK5CHvxOY7bGzgCZoGJ6SnFNOP0tJ2w3w0kr9SFIRGMqaRMoC9QrY2uIL08FmB7QkfRw",
+            "jti": "00000000-0000-4000-8000-000000000002",
+            "expires_at": 1700000900,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"email\":null,\"email_verified\":false,\"tv\":0,\"permissions\":[],\"iss\":\"jwt-issuer\",\"aud\":\"web\",\"sub\":\"42\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000900,\"jti\":\"00000000-0000-4000-8000-000000000002\",\"scope\":\"access\"}"
+        },
+        {
+            "name": "access_audience_ttl",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6bnVsbCwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJ0diI6MCwicGVybWlzc2lvbnMiOltdLCJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoibW9iaWxlIiwic3ViIjoidXNlci0yIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAzIiwic2NvcGUiOiJhY2Nlc3MifQ.j_GgDh5qiqVLd71BXzWk-vNGk5hKNypgP5sNIj5J0Z0YQ9eIFWIdfVH5C_9zBspPfMkLJI_6Bixj1-D6fAGfJqTi1DObu3kJ63jow3-995xsgrjol7PQUMWqhHko2YiftIHZ_lsGcpVQuR8Hh1PbJ5OKqwW8LoDHE_Cg3Mkk8PePSmeuptwwVh5_vfOyeUkasjBXP1eDVWFGTrHLoxQ2PTYC_RveP5kSracRIjAn6vdgg2BJBXrQH-XP67LfG1PrPlqCkPWuIe73Nfqghr1t83Z7xudmc4sg1VbOodhBpC-HvLEtlfrRb3tsys4YP7EIBiO1JOjzjIj9NlFiXbjX2w",
+            "jti": "00000000-0000-4000-8000-000000000003",
+            "expires_at": 1700000060,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"email\":null,\"email_verified\":false,\"tv\":0,\"permissions\":[],\"iss\":\"jwt-issuer\",\"aud\":\"mobile\",\"sub\":\"user-2\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000060,\"jti\":\"00000000-0000-4000-8000-000000000003\",\"scope\":\"access\"}"
+        },
+        {
+            "name": "access_floats",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ3aG9sZSI6MSwiYmlnIjoxLjBlKzI1LCJzbWFsbCI6MC4xLCJuZWdhdGl2ZSI6LTAuNSwiZW1haWwiOm51bGwsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwidHYiOjAsInBlcm1pc3Npb25zIjpbXSwiaXNzIjoiand0LWlzc3VlciIsImF1ZCI6IndlYiIsInN1YiI6InVzZXItMyIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDA5MDAsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwNCIsInNjb3BlIjoiYWNjZXNzIn0.ICiIs7HL7FCftcWaKLTufHk2QYf515UH8l3VIfeDEx8L2bXv42k2AjgA0drOdCYV1GDLHNK2RLNzZ63JhBXiAFZwqROUGc-Bv9laV9z7p_4KugSQMQc-q9pG-0yo0agxP-MNB34rhpgKffb3V9BwS74dKDWUHgiCBS7IoWl9V0Kk0YoYaZj31JtFgIv_ZQ89sI9P26i11uTyozDpAJi2jhkrKgnP3S1-jelq73pOG9KDUgqnlAFJZiC14y0A35G1IOEIDCF5oAjPfBrxrA11WGAbO6JcdCG2396HnO3LBzP_YpQx4fpYjY99yh9TTGHYbvCUlZTypKfhehUkzD-XmQ",
+            "jti": "00000000-0000-4000-8000-000000000004",
+            "expires_at": 1700000900,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"whole\":1,\"big\":1.0e+25,\"small\":0.1,\"negative\":-0.5,\"email\":null,\"email_verified\":false,\"tv\":0,\"permissions\":[],\"iss\":\"jwt-issuer\",\"aud\":\"web\",\"sub\":\"user-3\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000900,\"jti\":\"00000000-0000-4000-8000-000000000004\",\"scope\":\"access\"}"
+        },
+        {
+            "name": "access_kid",
+            "token": "eyJ0eXAiOiJKV1QiLCJraWQiOiJjb250cmFjdC1raWQiLCJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6ImtAaWQudGVzdCIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwidHYiOjAsInBlcm1pc3Npb25zIjpbXSwiaXNzIjoiand0LWlzc3VlciIsImF1ZCI6IndlYiIsInN1YiI6InVzZXItNCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDA5MDAsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwNSIsInNjb3BlIjoiYWNjZXNzIn0.WOPqmQBw3dC6fbfCHBELVYrKfIrT7qIDf_abvOwMqph0-Zp9ey1riCslM8gEUZC752jgY8e5bUmIftLsB4TtMoWu33ja-3gv5ednJ84qTZSS48EH6Zes7YqEPTBKM3Jjbeh9deeAyc4Clkj0sA1y9P_yiGDHt4KrEYZj7y8hGQwTekgSa94YnZdInAv98vi9nGR8BMopqUZU3IwRSgum1_IX64BnzhNFynjiEl8AcY6krPLBAt-dZjlWje7BPGWMQUtWpH2Gb0p9w8VqwE2jk6qQENaHX7xvJgVrk7G9eeHgHz6selUsXHGShip_14ouOG3VU7YUcMLOGYxehDV-dA",
+            "jti": "00000000-0000-4000-8000-000000000005",
+            "expires_at": 1700000900,
+            "header": "{\"typ\":\"JWT\",\"kid\":\"contract-kid\",\"alg\":\"RS256\"}",
+            "payload": "{\"email\":\"k@id.test\",\"email_verified\":false,\"tv\":0,\"permissions\":[],\"iss\":\"jwt-issuer\",\"aud\":\"web\",\"sub\":\"user-4\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000900,\"jti\":\"00000000-0000-4000-8000-000000000005\",\"scope\":\"access\"}"
+        },
+        {
+            "name": "challenge",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJjaGFsbGVuZ2UiOiJjLTEiLCJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci01IiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDMwMCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDA2Iiwic2NvcGUiOiIyZmFfcGVuZGluZyJ9.P2UgKORst8IaQMOy2g1bULX9scuaHgmhdJGIgNhOcoh7zxRdZqJDV8obDAt46QYa-uXD16Cw2u-sKwfe7Ij1t8y68PSRYZT4RkWpA51Jk9-uVVzImckEMcFpOc4yG1uPAeXbNGxmdDVJttDiWgtorY6WWbUNx4cj4ZjWxXon_hb7xAO03_Hy0iHdMeEcg08Antgm_DUv8x_uw6LKYdNWpKTiw4MFdx1U-JX3cq_9Gzw58CsPZ00-guP-7dFg0UF_n2dfNENzaIsVHq1FrlTxvotT2CQXzryHHclB_AnNsnkz2iZfOr08O5c6fXrOA2WYqbRFzuvJz489nLIWMoWKIw",
+            "jti": "00000000-0000-4000-8000-000000000006",
+            "expires_at": 1700000300,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"challenge\":\"c-1\",\"iss\":\"jwt-issuer\",\"aud\":\"web\",\"sub\":\"user-5\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000300,\"jti\":\"00000000-0000-4000-8000-000000000006\",\"scope\":\"2fa_pending\"}"
+        },
+        {
+            "name": "email_verify",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6InZlcmlmeUBleGFtcGxlLnRlc3QiLCJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci02IiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDA3Iiwic2NvcGUiOiJlbWFpbF92ZXJpZnkifQ.n-kcvkyj6lb5gHSxR4_Ea-IkJrPkI8AF8TYS7KBcr-ikJuBKI7lBGwEMkNviKsdOtbhBIx41fCq2YWPNmsBsZHqFwiUjiKdC1ufynGS9g2RdWCCCa9TgZFT-J4HnXe1fnzUmE6XP5fnAUnnZcfQ8xfpS3ail-gXEBJ9oW1c_FhrVGezAPCDhizmgaEEPW93SyBZRpVM_Lstr-zP8yEQgn-lc2MHkCJLStOm1mh7xz1vCR4vuW0ftwh2Ecg5S4_-xL1SzgH3Jhrj9Dsi-k3StFOGQYBAkje-uKQSeRQZtM_P4AkLVVD2b1PIbCVYOY3Yo8H2Z0Zw2xCpF9_RAKqHgrg",
+            "jti": "00000000-0000-4000-8000-000000000007",
+            "expires_at": 1700003600,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"email\":\"verify@example.test\",\"iss\":\"jwt-issuer\",\"aud\":\"web\",\"sub\":\"user-6\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700003600,\"jti\":\"00000000-0000-4000-8000-000000000007\",\"scope\":\"email_verify\"}"
+        },
+        {
+            "name": "custom_scope",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ0ZWFtIjo3LCJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoicmVwb3J0cyIsInN1YiI6InVzZXItNyIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAxMjAsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwOCIsInNjb3BlIjoicmVwb3J0cy5yZWFkIn0.oBmB8BvP1gauapONqPpSROKmgr7aKYG1nuuiE7gN3pCUfRzDDwqXhz8SVQAvjRUazhU5hz_KeZirk9N1C3u6rR2miNuIFfNtC2mhpV9ux_-rAugVEZFO7XM8J_aALlLcOViKYz6dCltaVXCLLegkZTHK1--aP9uTcTccgrLOQXrsYv674ljliUVxU3y18dzv-pn4ajQEKK-k_QNjNp1RDnGc8be7OA9I_VeHEB3mYJcoxufNu7SZRtPnxTHTWbKBsJ1Jogjxlo6fRzFxOYGxPL3c7kgTiQ6tJEaU9RnapvUrtwPsiQ-AQKAZLdckIfIccE1jUOw8n10ne5MRL_hwXA",
+            "jti": "00000000-0000-4000-8000-000000000008",
+            "expires_at": 1700000120,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"team\":7,\"iss\":\"jwt-issuer\",\"aud\":\"reports\",\"sub\":\"user-7\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000120,\"jti\":\"00000000-0000-4000-8000-000000000008\",\"scope\":\"reports.read\"}"
+        },
+        {
+            "name": "expired_on_mint",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci04IiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDAwMCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDA5Iiwic2NvcGUiOiJhY2Nlc3MifQ.n3C63M1TsBYe1jQ_3yNfX3nBFXEBmdZr-alvRX8gPjAZJn4x8UifbrggSDpStKa6_4dZ9kr7a4K51HsXEl_npKiLPYUzlgzVIWkuc9IkBgl1YMwdIqhlZRO3HipDyq6_qaiquQFcURAvJ7R-Bpg94YBhINoi7prYg0PDZa7bQAykjnjXKwOy9bwoaujer0F0cmmER1iI_8PedwabHr5Www1KPHCkHdfX9LsaMlJXhtfklGZHplaK2xDGfPD8CGpCQvnpgFYMVsQ9n5Dl_3aAdx9_pBiG_gw6OXssQIZuGAFE4Rc5gCN13sMFHda2b2qC8-Z-9j8yyJRqJMXjKFlLmw",
+            "jti": "00000000-0000-4000-8000-000000000009",
+            "expires_at": 1700000000,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+            "payload": "{\"iss\":\"jwt-issuer\",\"aud\":\"web\",\"sub\":\"user-8\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000000,\"jti\":\"00000000-0000-4000-8000-000000000009\",\"scope\":\"access\"}"
+        },
+        {
+            "name": "service_default",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAxMCIsInNjb3BlIjoic2VydmljZSJ9.BHwXipR5AwbK8QkfACp8UMWTMD1nEGTaxC6ZP02r8Dg",
+            "jti": "00000000-0000-4000-8000-000000000010",
+            "expires_at": 1700000060,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
+            "payload": "{\"iss\":\"billing\",\"aud\":\"auth\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000060,\"jti\":\"00000000-0000-4000-8000-000000000010\",\"scope\":\"service\"}"
+        },
+        {
+            "name": "service_subject_claims",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJydW4iOiJyLTEiLCJjdHgiOnsiayI6InYifSwic3ViIjoiYWdlbnQtcnVuOjAxSiIsImlzcyI6ImJpbGxpbmciLCJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDMwMCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDExIiwic2NvcGUiOiJzZXJ2aWNlIn0.IUloFfRt81C8rhrrpWzLr8U5js4WEomSKTeyBq7sun0",
+            "jti": "00000000-0000-4000-8000-000000000011",
+            "expires_at": 1700000300,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
+            "payload": "{\"run\":\"r-1\",\"ctx\":{\"k\":\"v\"},\"sub\":\"agent-run:01J\",\"iss\":\"billing\",\"aud\":\"auth\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000300,\"jti\":\"00000000-0000-4000-8000-000000000011\",\"scope\":\"service\"}"
+        },
+        {
+            "name": "service_interval_ttl",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiZ2VvIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDMwMCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDEyIiwic2NvcGUiOiJzZXJ2aWNlIn0.sS-7F9FKYVyW9AsLgfQgG7_hz5R_6-VWFqFpxnKNlQY",
+            "jti": "00000000-0000-4000-8000-000000000012",
+            "expires_at": 1700000300,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
+            "payload": "{\"iss\":\"billing\",\"aud\":\"geo\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000300,\"jti\":\"00000000-0000-4000-8000-000000000012\",\"scope\":\"service\"}"
+        },
+        {
+            "name": "service_per_issuer",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsb2dnZXIiLCJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDEzIiwic2NvcGUiOiJzZXJ2aWNlIn0.8UjK57gcXF54tf5boAMHUlmcuq73HT6TbFFQAUxSgCg",
+            "jti": "00000000-0000-4000-8000-000000000013",
+            "expires_at": 1700000060,
+            "header": "{\"typ\":\"JWT\",\"alg\":\"HS256\"}",
+            "payload": "{\"iss\":\"logger\",\"aud\":\"auth\",\"iat\":1700000000,\"nbf\":1700000000,\"exp\":1700000060,\"jti\":\"00000000-0000-4000-8000-000000000013\",\"scope\":\"service\"}"
+        }
+    ]
+}

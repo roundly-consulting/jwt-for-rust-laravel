@@ -1,0 +1,720 @@
+{
+    "context": {
+        "now": 1700000000,
+        "leeway": 10,
+        "issuer": "jwt-issuer",
+        "audience": "web",
+        "service_name": "auth"
+    },
+    "cases": [
+        {
+            "family": "user",
+            "name": "valid",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.VuAMeA3xPeTlmDG-WGr84v4r8A1ymaX5HVtjdV7Pjw5XMv_P0nKu-iHh9TJYaNrwVdFxXiaYWMFnMlJMcMuklWJxuw2lg76l0YUguOmTMg-vngvuKVsKkJIfmmVvaoFDA0Xd-wXBqZr53SpH5lFUz3J8yG3c5ZS9-axHvX9inOUsahhvJKqp_Bmt8HawVSjthMN0RLm2h0jgxW4E8Pjd5UBbOBEsBCymRbhe2DAcV8mQfEJzvb-L9GyFe_L55q4QyBLEXaPs43DRLs5l791yyhQf238Pd3RfyyQUSUlp_sp2SBGoDVQZtOTL1PfvuZacDV-THeWwo0O77Ack4vObkw",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "valid_typ_application_jwt",
+            "token": "eyJ0eXAiOiJhcHBsaWNhdGlvbi9KV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.dZEChQCZ8gQ94tkIS4xBodmcBpyhsg5-iQwPmI8xbIVdN6aj1iAzgWYeRbmOuxDj8onMDkU8o0g1gvLUQTnWjReTANu-Qc69njIqfHxYgyzqXvZ10vVtsG8wZuCQKBrH2l2u12XvnB9T_FdzpmnDbTTY-uwVFsxXCV6TkDAr_LWhyxuu6nhr2l8XQPXFrEUCBstSL6KtPiJ7r0f4PytxECpYpeSO4Q_ij5hg5HNredvUwpXpk5XxIrxV9qmq-choGmYmXmt3i135S2LdfZPaKMnlRlej6mRkckwT9Mukc7xGd5S2ad_hlKhPdZEMC-Xe_vbfv8_6YNK1AxgMT5vMNg",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "valid_no_typ",
+            "token": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.hldZ-ybM54M2TnzhgzEPxQo_PNnHmW61MghCDE0YLy1n-P06P-lZX9Czfa1FIM04oTOzJFbOs5gC2PC-Fmo5QrAX4uEUUBEnuJUo6lAn0JKtm4N3V3lp-lX2-TEfce5VZUuLgaNkTzF03mh4PjiZIqmmfwlnlfMjd9nkc66CjEGtaJTLxs544BRCHKYQY7f22qFSiZDeDEstXpa9JD1KZK_UeO_yEoRAai-IyV70NcbD5y65bq7lo4s_HR6-3MjXX-Y11POOAbvKp1VhMKLJN5XJqNPzpw31dkz5SnA3ByG9ek-Er_ABTtozgE5L0NwzTuZHFXAmwy4ebt6-Q1p8-g",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "valid_within_leeway",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTY5OTk5OTk5NSwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.RSEnyy5bFiOxzZEL5BWLJHsaqg4BzeicGQIjOtoyIRKta-PmkkrIY8S0aolkq7M9JBnQ2ExjdSlmSlncxlFsXkNwsddP5Ikjx1_IzggBUcUKSZ7ixGtxCG-10zoohQjU2y37ZLXIJX-q84qwmx2qY-E9x8XOHZWQ0oCIFcKYkm6eHfOZIHeGZ43-_2qksKTlUyPoRkdKiUvpJSLiSyvq2UELqAVjDfcRVsp4iqaFxrOt5v9CqgBD3_22KqQ1oddklfeIikJCaFuLmvdxpXmpjEXe5F7tZeESODDOP02rBdOlWk-gsoXflWFeZwF7tZbmReMWCDxebtKVhVEbjedllg",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1699999995,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "valid_nbf_within_leeway",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMTAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.PWiM7VvYrrL4r6ibsnB8lgR17VR9s4LnfPQoC3H90nwwqdUBJLUgsv05BX8HbxmqIhOJWeQDG8FLsPLEj3nhqgezaQW3qFWbMrzebsLEt3uPcOufMF3ShHseWyP-3FhZzKvn7s_-hzlVqLQh_sZ2R0RFw7ZLG60q_bSPQbhQz5mLmhHIWqfz4gdXWwnn5IGWymgzpPx9JxXGmSMhQftXDMuY9LI-guD7KFTSvQMaJQrJb1PdQD9edrCAi1zQde1LD4Apso9nywtJuao-zEbIoDm3VVN3v5rX8HsnL8ZKULmkc6Nz9tmWeesjvoxJerFCaf31G5Fk8uBRHYxfdtR8lw",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000010,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "valid_whole_float_exp",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.VuAMeA3xPeTlmDG-WGr84v4r8A1ymaX5HVtjdV7Pjw5XMv_P0nKu-iHh9TJYaNrwVdFxXiaYWMFnMlJMcMuklWJxuw2lg76l0YUguOmTMg-vngvuKVsKkJIfmmVvaoFDA0Xd-wXBqZr53SpH5lFUz3J8yG3c5ZS9-axHvX9inOUsahhvJKqp_Bmt8HawVSjthMN0RLm2h0jgxW4E8Pjd5UBbOBEsBCymRbhe2DAcV8mQfEJzvb-L9GyFe_L55q4QyBLEXaPs43DRLs5l791yyhQf238Pd3RfyyQUSUlp_sp2SBGoDVQZtOTL1PfvuZacDV-THeWwo0O77Ack4vObkw",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "valid_explicit_audience",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoibW9iaWxlIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.Mqri26jL-xrJFUC4OGaqSDK6kbAECcvigURuPFuXFG-2NvWLPvk0m7LjjVdMziTlOmxOZu0vgSYEPRvTP226WdcXHz6ojK8fdURvXhL4pDgyR5Sl3RLhpPVMB7HRWd2EuxJbvHGzXqQ9MRSsbZEoBiDF_foEO1K6zI7X4GhbvjJjxh8XUMCN2I41eW5tNUH9Dd4fOAGyvyZMiUbIlW-nDzZpk0EMsXQSigkqhuqlUKCbw69P4O7JqjbCrvMkTKRdk-WIAgfp5gOuetl7_vdIXfu88mf7i-k7eI22Hb4vJi6mB9oOdS9JCh0ffodg5gOhF5EKaG7OZOSl_A_k69PCng",
+            "audience": "mobile",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "mobile",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "expired",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTY5OTk5OTk5MCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.nXfypQKcwaJJcBqj7RWUM_xvzXx8X5D8M5zYqqYCU41DNYG6JAzg5kDHN2vu-3M3-3sRiinBrHaM2AjLHdnUPaz9zHXORUoq93ZZ8H_Eo6nV-W7C2unqo4WUwYOnMXOVJEim1rMf1pm-ds7NMXyYGsew0yNqcum2saB8EpnPRh-BEanEP3kQjbYDBbSUc_IDvMVRFmyHgqAOqeX6t14TvH-6XFgeHuYcI9l3pw_OMmWjS5o8htdh1afEIFjdo6Wlci13IJnYz6zgM2S61NvypjN47XeXB0gvBQqGnCB2K7fbzs_KC1NSUn3StdORbztSVDC5uCAeDW2XuUP9CP5YOA",
+            "ok": false,
+            "error": "TokenExpired",
+            "message": "The token has expired."
+        },
+        {
+            "family": "user",
+            "name": "expired_long_ago",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTY5OTk5OTAwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.EUaOiJ4xPOLyCKZWKYfrA7QqAZPRuUxlAqOh_2WTvCfr0KsjIdj8Mi6bEQQabP9pUrt45Rxz-PlsTrIDjFhJ6XVaneXlpa7BHp5Joo-pqMHhKMdT6UJ-Dlss5sMCHWE_HZIZh01dm5aHBP-xkjxt7sJvJ2edngR03mp2gjQfLWXPJkLWr2rP7yTHkG5DkbkMLoqEbMxrkx8IGTXOXIrRRSIuWUGLBuUkd1hOiKrWUAuc93JnP3ARX5avh_vAU3zy-0wIeL7uMlN7zxDA3waYD36gQgMfw98xZ0__zVRLQ4i7xZl5m25TQL0uPsfhTwHpUyEFR4_orYN9uoskyn4OFQ",
+            "ok": false,
+            "error": "TokenExpired",
+            "message": "The token has expired."
+        },
+        {
+            "family": "user",
+            "name": "not_before",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMTEsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.RHV95E4vxMQkh6_fepfhqkhavzjo0tylUAZm7tOf-ZVOzFGMeyCtBW0YXsmQaL50KXcoK54s6GzsuKaoYajTu0B-AZgMy1a0qlYGeXxWqMY6twP2hM4ydiVrGw1AGn_T0xg68nbu5-unMIStAZ1aXJAH7eELa1cVriXvRAZgiMYygwpG_eWqwpH3S3i6QvOkrgJvEVgguj7ewqKz_RHHQRngs0xZOjNXtWzS79ON5TdFoGaBz4XkNksoS_7dUuKcvJQmwBZYK5jt2-XZ5bTtTP3hD5kWuPBUs48Og98lrji-hWq0PnAll5_Tgx-nyRxLQrazzXL27slQBakZpnbpYQ",
+            "ok": false,
+            "error": "TokenNotYetValid",
+            "message": "The token is not valid yet (nbf)."
+        },
+        {
+            "family": "user",
+            "name": "issued_in_future",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDYwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.ItBHnwaxfhV2oBGz4biAQPzmZs2iFDg6yl3Dod1LN2UM8dDgwcHDFd-DVBW-rEVBp75-zNYVmm6qO89LMSa8vL4BCEVH-L1teIsyFwWQK5ICcD8RDF3YcMDFbBvBs0_RtuIklRH8yAUi_n4F9olXJmE2vA-Lj8uFeKDcBzWPBSU4TQeUYQDlx773MtPenW7stmNIOMJIbLTQUqaUSJzWdSaWs0za1KLuUtxPCJ3d8VM5AuRWgn5LbuDlmn0rPA1NdDLZSiLMyRrjqvPBvOxv0c1LFpvk7e3vmsl-k3RGYvaNLTnI5SiPvHjGsPkQ3odPVCy7AUyGc0XiARFfNgG0xQ",
+            "ok": false,
+            "error": "TokenNotYetValid",
+            "message": "The token was issued in the future (iat)."
+        },
+        {
+            "family": "user",
+            "name": "missing_exp",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImp0aSI6IjExMTExMTExLTExMTEtNDExMS04MTExLTExMTExMTExMTExMSIsInNjb3BlIjoiYWNjZXNzIn0.oqvhdvXq4HrSDIS7LbFD7pI1KMAa7wqCJ_wtkPCAPSd4uZRGpy9n45L6pJr0tMXFN6U1BkQtDixMfhZ1Dw0sPHuTNwcdGk9jr5W1fG7g5hQuYz2rRT29jPHfYDK-P2gcljjQw2GBa6wFYPzgoXQa6B_hgMqmpL9-pd2-R0hsYH7cBNygtC2RXREzrAh2qwMDQNS2T97IhnHAAre8nvBRpNkAShVTFUMqMb7U5mal6UnwiNpehCkEYIrFx_yKS4MyjicBIOdCVzCtuRzkXH4tUFCDn-UHrwM2RxJnwESNrTNqatVxRkjlux6JnZtdzkPWRuQjmrZj_bpgeXKFm3juqQ",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Required claim [exp] is missing."
+        },
+        {
+            "family": "user",
+            "name": "string_exp",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6IjE3MDAwMDA5MDAiLCJqdGkiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJzY29wZSI6ImFjY2VzcyJ9.VKovjDg1UDNqPHgx8YRWaBJcdjimAx_4WwgTmrQjzNMp18cbjVgDjTG5Kb6EFrMoLklhFq36eJJO_QhvnHJPSF44WgZMbUOhomYZABINBoXa8uDIW2h1Wy6W1YbcXCBHv5zwHJrZcenuG-aWHe5OlwmaE2Yy_rVeFS4wXBrNybRpmegpPxWALI5lOJXcW79YKEZglDKf2BnYQ9-dJvSQt_39JbMqZjhGCc0MbLPUYhLtyYh6MEwA-52FMsxE03oDTn78WD1YQjnHDOTEenSZd_bHJRdKMD49YbzOVx6faTvc0MslJm272mV1lGykubbxxJAgNviHMgudeKoTOyQUeg",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Claim [exp] is not an integer."
+        },
+        {
+            "family": "user",
+            "name": "fractional_exp",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMC41LCJqdGkiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJzY29wZSI6ImFjY2VzcyJ9.lEg8GHDTQHjot4kyoOe9baQ1uYtcUaj8ork9KJaystCCWqCRKB4Ev2MuYzWWPVfMp2nQVE6bCg7krfbGMkplhc9rQvSQptQR3jRxotirvjUkrHEXbWdbTTwj_vvZVUf03ix77U5tDgYYGWEeUhO_KVDM2NywCnIyIJTDbWsvfEpJfFt7bV-MgCflDdjTEas95_Bqqquvlghy92H7NSm4rett-DRiB9p7m_8YR5KqxSr2NvLe15rUqahFM57TXK6EZMhGuCTTbCfk-zFk9fmp_kPTU9aqe5p1IzdTt7wJ1J5_Rpm512WKAiZG0GCo7CyEu4UZTtPB1HyUItfOCTHMAg",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Claim [exp] is not an integer."
+        },
+        {
+            "family": "user",
+            "name": "huge_exp",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MS4wZSsxOSwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.wMRyFharO0MZQiL_ALqETPSWRWNeMzlCpucwqCYBOKgmOJLvOKtPCdCEP7oBuictLXdjaoBPo4J9R7s3n1D2HpVMlBTYfD6d800JhYKcMakmU6co3J6tUM6jOnBOfUkEtDxFXMjDC-31vK2Q-qHCAT7Y48u5CYHQo1PwQu4vItYXqqjPBwFPdjWe0Kum2tTbLtCkSI3kOoTitbBBWaFKJ5SRmOONZXXQynFzxQhHwOFoD5LBOieyrB3aDPeCP0cVOW03jWz8sX6QdBF5ABWRFb1mEgbCIVSwlS9tYpSPMe-1uP6tFSwOKjl9sZslEkGhvyKo046onffKy7jrgYgf8g",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Claim [exp] is not an integer within the 64-bit integer range."
+        },
+        {
+            "family": "user",
+            "name": "string_nbf",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOiJzb29uIiwiZXhwIjoxNzAwMDAwOTAwLCJqdGkiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJzY29wZSI6ImFjY2VzcyJ9.ebgY6y-906FL8gnfv6FqNBBSGet1ykFTlFhI5AaT5YFV4m-25n0bmrsR-XL2lHqmYlnngURUb3giwGNiskJoHd521t9AZ2dcaKee1CgA2WL1xFU37vmhKlmA3UJHs3078iZZl7bugaZybqedh_3WCcBxOXysfmUOcy5cKEBXen0zAAC4bZouLqGZY7K9D2cjc842wUqBfG-1cwkddCsYSyFqNoy6rWDjUmnbMxPzEzesl5gVbjqfVAt7_NmKBHR3MSw6tM548yOkp9F5qObeF37C-uPFoCwIDHbgYZhzneM4SFUOqnsl-ZfLHaK7HBTiUaCfRlHt49_9ntJOEmcxtQ",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Claim [nbf] is not an integer."
+        },
+        {
+            "family": "user",
+            "name": "wrong_issuer",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJvdGhlci1pc3N1ZXIiLCJhdWQiOiJ3ZWIiLCJzdWIiOiJ1c2VyLTEiLCJpYXQiOjE3MDAwMDAwMDAsIm5iZiI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwOTAwLCJqdGkiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJzY29wZSI6ImFjY2VzcyJ9.YyjjbUHFuqSmuTWY3z0-6MDQXrQ5GaZNgtumGxPd3EanxZNE-dZgr4acM6zR1JMQJLXyI6j32j1Ut7ggT5BH96fdFvAlrWJKKQlvNDwJO1_IHBfQyjkmoFAEK38mea2no9pOkOGomifwd6l624GyekR_VQjGFU249b1UMknavWQ1r_AFsv1ArI6YJe1CF9CRHk4Vn9wVHy11g2SXq6hoqjoe9GH2W3A595fQioppvgPNF5DMjpS_zmWM6KAlyQ3fQ0jUTo1dRjgnY-Q8H1VHKr0A_Hl8-3ZpGTBvJG9UPOXnhTATLk_CG0lKXmciOGIX9IAVC5utbMpV-AvuAMw6QA",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Token issuer does not match the expected issuer."
+        },
+        {
+            "family": "user",
+            "name": "missing_issuer",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiJ3ZWIiLCJzdWIiOiJ1c2VyLTEiLCJpYXQiOjE3MDAwMDAwMDAsIm5iZiI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwOTAwLCJqdGkiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJzY29wZSI6ImFjY2VzcyJ9.o6lQi-NXcybrv2Mt3i4tgElwzXDSM8AYoGZ5gdPe9DZWE0NfQqwEpFa8M7-iKyYCEUO2uIOrbuRGbJCLglA4CmghXjZruh4Jfxu8QnhHyjA6s09me5j598I6NUrwcruBYrKIx4wUFk213YR5oj8yW0Ndiqfd2CWTFsFgMHbkAVH10iIynMOlbyUDhvySGBoZ_kAdA05j3QJjYgTBYa-iF_1xVUlMi37WlDUzeTBEmDBexG_HJIjKGurBm69tvrFDjs7orQxIoicFYJ7tG6ydUmtfNtmRXHs6qqSuauXUtS0d_7i5q99M4nlxnk1TR7-N1Rog6Ik0hCqqs18gXkd6Xw",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Required claim [iss] is missing."
+        },
+        {
+            "family": "user",
+            "name": "wrong_audience",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoibW9iaWxlIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.Mqri26jL-xrJFUC4OGaqSDK6kbAECcvigURuPFuXFG-2NvWLPvk0m7LjjVdMziTlOmxOZu0vgSYEPRvTP226WdcXHz6ojK8fdURvXhL4pDgyR5Sl3RLhpPVMB7HRWd2EuxJbvHGzXqQ9MRSsbZEoBiDF_foEO1K6zI7X4GhbvjJjxh8XUMCN2I41eW5tNUH9Dd4fOAGyvyZMiUbIlW-nDzZpk0EMsXQSigkqhuqlUKCbw69P4O7JqjbCrvMkTKRdk-WIAgfp5gOuetl7_vdIXfu88mf7i-k7eI22Hb4vJi6mB9oOdS9JCh0ffodg5gOhF5EKaG7OZOSl_A_k69PCng",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Token audience does not match the expected audience."
+        },
+        {
+            "family": "user",
+            "name": "audience_list",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjpbIndlYiJdLCJzdWIiOiJ1c2VyLTEiLCJpYXQiOjE3MDAwMDAwMDAsIm5iZiI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwOTAwLCJqdGkiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJzY29wZSI6ImFjY2VzcyJ9.onlAqL2wpefVLC0fS9GiExaRkazRi1M0k49bIFhBgTh1V_itnCfwdU5JArc8AHYuRPRwiNx3-xiS_WvMb__Ml6K1nVK6b7k9rsXQH7-oBmvQUWWqAYVvejpC_C6m_EhzBukDz77byx8iaUYdLgAkttfFKslvk760zSAxeeGF84OewxCcOpidC7BeCnlL4L8fOVL7BVuBwRPhiPomHPF8TLlCsAE9wbvBJEMrWj5Dn4woVMZdE8-FLgf5OLjno0W4a-mjOYvSFVmhUDuvpnKMswrmgHIl9ltuvitkSFEXqIT2oQCQ0QD-IU6GGs97GDC0GB4kVcJwIqNWS1hWf2ljXQ",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Token audience does not match the expected audience."
+        },
+        {
+            "family": "user",
+            "name": "missing_audience",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.X226LfXsOopvIjVz6518eGQhcCeYEP9IXJ1cNzUaTtwWlL4UmrPKuBK1A7sHx3iAEoPQAL450VGtSJe_qLsrI_y9a0cwpzvwJQklsxGSP3hb7Y4hB1yPr3ca4jSmv8mshXuKvUdgYlr0BEai_3yBhLaM3bgDwCdLeF8f9fDM9k_hlVPHFGTCbhco9KUSrkEEBjQsOVaG9xwz8iH7ohIb5_5EmOmzHq1AwH5rNRb3-_tfKKR1GN-h-BFyZaztqW5YwCoMGTPbJPDUMLC8PHJtUHdV2JzLd2ETQLwscGV386-pOWp8phIzg-7KhxmuHTgi_LSjaddLL1n3jcKs8M1GlA",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Required claim [aud] is missing."
+        },
+        {
+            "family": "user",
+            "name": "hs256_header",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.AEnWpg8BGLHkc52AEV_6N4LytMeVsTxkK2c9lmVPgMU",
+            "ok": false,
+            "error": "AlgorithmMismatch",
+            "message": "Token algorithm does not match the pinned algorithm."
+        },
+        {
+            "family": "user",
+            "name": "alg_none",
+            "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.",
+            "ok": false,
+            "error": "AlgorithmMismatch",
+            "message": "Token algorithm does not match the pinned algorithm."
+        },
+        {
+            "family": "user",
+            "name": "alg_lowercase",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJyczI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.XAy9wsB6BD_6tP0Kd92Pj-wYgMWOXhlkcGbCw3OTxtZAx4qh8qVNxgExAkl4jrTPsyHaPB9PGgVU8DW8BhlYdvurLcJGZM-YdXVkXBkCv-j4Oh1yCkFNwxUGrJvhfiBZSp9Q1O9wGTK5SbS0WfIKcDSEHMGTP70szaEhdos9Oiksey_FaQZRx-ytYhjffjdNuCKfJO08v9gswvbL1TGDUX0oO6H4lkcIhut82cAWwNc4zWw5ZkXTjr3eEu5wrwIHR1znm_Bm3E0B3cYxobLmHVU76YJRlehmRf_wigSiwhZWWkSx1AiJ0OKEHvgcDseU86rL7UgYM2mTt64zHjWn4w",
+            "ok": false,
+            "error": "AlgorithmMismatch",
+            "message": "Token algorithm does not match the pinned algorithm."
+        },
+        {
+            "family": "user",
+            "name": "alg_missing",
+            "token": "eyJ0eXAiOiJKV1QifQ.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.YVZQJudRD6QFuIlXRsJfqPTfxiaBQaA5RWgkj0AJxXueSXv2xFHYUkFfpbc_EQTeh7seAsWvak6XKjl2dJ3bLR_a4UT0PMspdrXX-e251OIGjBGbLbBc1V7hweWoFaHBG47ECYSdsRa8LaJCOUWP8PtNleXtf8RoR1weqBMx3boPGv2JNxUx_6_6OKpCCVUDnDAp6_yoD1rSMK86IG3StskougAiiIQrXWw_6J5eFrnWX5EpZ6HLI-oaLTmglU0k1beTPpP6hxYZwo7VaWc_nSUU3Ro0_BHfzQUdRFlYZ25trWUVM9hGGAkPjhFJEZTQ2gUwr3cRllh0LPEqtnHKZw",
+            "ok": false,
+            "error": "AlgorithmMismatch",
+            "message": "Token algorithm does not match the pinned algorithm."
+        },
+        {
+            "family": "user",
+            "name": "crit",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImNyaXQiOlsiZXhwIl19.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.R8TVPQdmRrGjwrst1Ap2_3try5FgIGFBiYDSGJjViVDLJHurfZbwXJjkmDHnhQU7PPOH9Niuteju6ii-uGjKzojoZEbO2Odw85mGf7EHiCnW6ZCVd62bcffm7CzU6VT3vjdj13UrYHKhaBWWqzRQrlt3YuRluejK62Qj56HGZl_dd99NCWG2nH3-doqPTj22MuHFsbDv9HLcQNI4gjmvbpn8y1tThi6cctdkrxSAKSUYjEPTVnlnEU2NnYsDg3kpfNgj5qKPcxFJ7WiYOsHWM6rDqIu1s7lSvlnUVIA_EviXEYWF5CCzKjC4dkr7G-sbI2wKQJrypKkeQOsuRYOsEw",
+            "ok": false,
+            "error": "UnexpectedCriticalHeader",
+            "message": "The `crit` header is not supported."
+        },
+        {
+            "family": "user",
+            "name": "crit_empty",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImNyaXQiOltdfQ.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.wwM9ZuPgD4tpa3rET3PW4AA8hCsHKL--yKSRtjnntkT1mNV-UHtXOLThWRjwiunzVsBhPbDxZqerbLk2CRxDCFdPHMro_0wROeEG1ODToQheHKBqold-DY8E0n2t6DtVcIfTMJuHtICQ6EFdZRsU8IzhsCDvdw0BwOK9-H5WoCcqfvyKVh_JCOaNgVxhx9eecNfby7x8JxmfopsOeg7nCO119hsSW9d0xMWIlNgaDD-129NmOWnKWD_fL_0JeLwXs5MUwVShqoU0b2BqcTG6vCFin92Vbx5JaGuRqvmaHfh3kJFVIyihClUPWYlzkO3XZSImVebagRiteeRyrxJhsw",
+            "ok": false,
+            "error": "UnexpectedCriticalHeader",
+            "message": "The `crit` header is not supported."
+        },
+        {
+            "family": "user",
+            "name": "typ_jose",
+            "token": "eyJ0eXAiOiJKT1NFIiwiYWxnIjoiUlMyNTYifQ.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.Ioa3TGBckPZ5eWocFF8kuqAO87k1VZD9IC5L62VOWFGncOprEuDTQF4BK4FIvmQwsMq6T2lF40VzJb7mGTqYIb3R4m0N75jnJnYGR1ITWroWFKAcTaFpAh0ODnGMutCo3UpqNcUp9MZAjMCyKAFvAzXuTGcL378mPNxpRSIzSATcgtfqpTg4F8A_X_grmK1Jdx3kByAv83IoIt3O58IF7MCBPcEmsh_DgDURjxnfdU8Lb56of05jmyRU4vic9uqbF5tBkWmMp_kGu9yxWL_jT0-7UrZpbVVgvGZqQSNH2Ws6g_2IGf6Cuey2acDSmbjWPwqSAFDOHDF54X0z5sRG0A",
+            "ok": false,
+            "error": "UnexpectedTokenType",
+            "message": "The token `typ` header must be \"JWT\" when present."
+        },
+        {
+            "family": "user",
+            "name": "typ_not_string",
+            "token": "eyJ0eXAiOjEsImFsZyI6IlJTMjU2In0.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.eK1Sld5sF7lIcMy3VZDndzTwDEnGNQEGD3bm2GwqWRIjxahUj5jp5i4V1P8rCQVKnAUlAsloqJTJ75teKsdWv1OFy8RZrt9x5nQZnehV4LS_Ls3VnJqiDNbvZ01LjgJGA7I0_VDo4vGXy6UekYnS1C2xzcagt6PagVxqpP3oCTRN9Oksagk4pLjUONESvMOXllF-mKaJQZwRjth8RsNi85sTk-aUN8Nf_ML8Q_awgtyCS6g9OTPtmcMoQ6tftpb4rnUMi3-WsK1yd3jgj7L6pMzNRklp12jARWR3_DwvZ9zrBhai17Vy8RAR_Kbi0-1L9flWY8IyEA-mXTrNWXP1Qw",
+            "ok": false,
+            "error": "UnexpectedTokenType",
+            "message": "The token `typ` header must be \"JWT\" when present."
+        },
+        {
+            "family": "user",
+            "name": "typ_case_insensitive",
+            "token": "eyJ0eXAiOiJqd3QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.dudwc3PhU7OuV5kqdOEe8DZZS4bTZNUxnn32Ab14iI5fiDiWwDaBHKZ6u4D2okZZGUi4T2aWIXgXeh-zgspa2XBJHewroz7TIOHsuWEeCsfeXRjU7gfiyDFLo3XzZ2VzQQBe7NEeVv7qVKt400zAAE6xLqac2tmmm7Evwe1e4xUqSG7zezkAn3dKKzDPNjobTMc11Bx8I2oVSmCw2Q9QbwNELTDFTxM9TFIKEcy0rSISKOCmxH2yH1uChXarsgSJMFF20S7aXA_ZByADQX_bYG61EAXLhextWGiUF213RkKXaMbt-QGhsIWZJv6Jc2RnV5Uvmm98f4IEbaBLWBepJg",
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "two_segments",
+            "token": "abc.def",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "A compact JWS must have exactly three segments."
+        },
+        {
+            "family": "user",
+            "name": "four_segments",
+            "token": "a.b.c.d",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "A compact JWS must have exactly three segments."
+        },
+        {
+            "family": "user",
+            "name": "empty",
+            "token": "",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "A compact JWS must have exactly three segments."
+        },
+        {
+            "family": "user",
+            "name": "header_not_base64",
+            "token": "!!!.e30.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token header is not valid base64url."
+        },
+        {
+            "family": "user",
+            "name": "header_not_json",
+            "token": "e25vdCBqc29u.e30.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token header is not valid JSON."
+        },
+        {
+            "family": "user",
+            "name": "header_not_utf8",
+            "token": "eyJhbGciOiL_In0.e30.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token header is not valid JSON."
+        },
+        {
+            "family": "user",
+            "name": "header_list",
+            "token": "WyJSUzI1NiJd.e30.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token header must be a JSON object."
+        },
+        {
+            "family": "user",
+            "name": "header_scalar",
+            "token": "MQ.e30.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token header must be a JSON object."
+        },
+        {
+            "family": "user",
+            "name": "header_empty_list",
+            "token": "W10.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.c2ln",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token header must be a JSON object."
+        },
+        {
+            "family": "user",
+            "name": "header_empty_object",
+            "token": "e30.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.c2ln",
+            "ok": false,
+            "error": "AlgorithmMismatch",
+            "message": "Token algorithm does not match the pinned algorithm."
+        },
+        {
+            "family": "user",
+            "name": "payload_not_base64",
+            "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.!!!.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The value is not valid, unpadded base64url."
+        },
+        {
+            "family": "user",
+            "name": "payload_not_json",
+            "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.bm9wZQ.sig",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token payload is not valid JSON."
+        },
+        {
+            "family": "user",
+            "name": "payload_list",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.WzEsMl0.n_btIUs_qYI9Rmq6e36KqbdXTjRD_KXWdtGpOnKYLxG9EyKAsYhv_8ORZwhg5clC21czIks-BlD9wG6g94dBxVT_hpA5nQM70sBGKb0IEuc5MwfIxZ1t3eEFj65wptO_09oFGUyP8ZSQq6qMWVZKM2Lsaei9gM-3bLa70qRIfpikcwcvy7JDkN1UIo84eq2dacGivA4_xioAqtR-bzhDdixlLPzPYmJ4u72fzW865nEXNa5La6Lfa6PnR0nq8F8plchsxELiiGgtN_4U855EqzebgEiEnKsbVWOmW1jFgt7HeBTXmZOtedQlJp8XkBtPzZ5M1LJNCnudDY5e0_6EaQ",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token payload must be a JSON object."
+        },
+        {
+            "family": "user",
+            "name": "signature_not_base64",
+            "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.e30.!!!",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The value is not valid, unpadded base64url."
+        },
+        {
+            "family": "user",
+            "name": "tampered_payload",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoic29tZW9uZS1lbHNlIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.VuAMeA3xPeTlmDG-WGr84v4r8A1ymaX5HVtjdV7Pjw5XMv_P0nKu-iHh9TJYaNrwVdFxXiaYWMFnMlJMcMuklWJxuw2lg76l0YUguOmTMg-vngvuKVsKkJIfmmVvaoFDA0Xd-wXBqZr53SpH5lFUz3J8yG3c5ZS9-axHvX9inOUsahhvJKqp_Bmt8HawVSjthMN0RLm2h0jgxW4E8Pjd5UBbOBEsBCymRbhe2DAcV8mQfEJzvb-L9GyFe_L55q4QyBLEXaPs43DRLs5l791yyhQf238Pd3RfyyQUSUlp_sp2SBGoDVQZtOTL1PfvuZacDV-THeWwo0O77Ack4vObkw",
+            "ok": false,
+            "error": "InvalidSignature",
+            "message": "RS256 signature verification failed."
+        },
+        {
+            "family": "user",
+            "name": "foreign_key",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.g8_ot6ybIJhWWXvQ54ezWdHbiI-Jh4Dm-CRapF5CodSAcmOZG8Hg8DnIS8gPE68tF2TaK9XG-It5G18sT2iQUQqCneQ9fdAQ9vY-MxJPh4RhAgoPFpLrfCbj5cC1Qmlz4OwAakbQ7VwGJaZxHGtNNLRw2PWBSXeOCyoG3XLyDZD08TGCtlRLMocaQ28axmvNcaXwYEUvnysb8iUAyQtXQnurp2-J4P_RA2kFvEHfMDb8VHLhb9ox8r-HDaZhzGvOWQFnEU86RfX1kJ_34gYUqZIogTX9nL4YGgfwFxLdE-bjrJDIPukWDFeyyGq5JlYfuv4PrSAFY_If8N3cOc-2Cw",
+            "ok": false,
+            "error": "InvalidSignature",
+            "message": "RS256 signature verification failed."
+        },
+        {
+            "family": "user",
+            "name": "too_long",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MiLCJwYWQiOiJ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4In0.WURXKHVu-Rb15PpX2673rfKcPXyyVzMMW9bmgztNRXqAQsXrI07mwS4MG_B1ZDdG3NUI-buqOvPkotqVUw1IeZvUvyrMS3CLa0dN7EzS1iwLoL03yAfaHL3MJjm8CJLJcRjcyp0_r_j_eykyAZEDc5Wi7HcktQRqpKu6MbUgvQdOBlajWLFnnGZa3ojv7wpGy3eDGys8KT_rQuKaXPmFvMl6HLJ3mwYLN7JVu7XgePiXQ8ll2yMOtCM9xfs9yNNtu2o6fmMaDJPMtJsOBfpqjVk4xfXccYWd5cHc9M5sdBKvcCEewQJNTvsxPCOdIM-ahLfJvB05ItyWCX5N2PG3zA",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token exceeds the maximum permitted length."
+        },
+        {
+            "family": "user",
+            "name": "revoked",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.VuAMeA3xPeTlmDG-WGr84v4r8A1ymaX5HVtjdV7Pjw5XMv_P0nKu-iHh9TJYaNrwVdFxXiaYWMFnMlJMcMuklWJxuw2lg76l0YUguOmTMg-vngvuKVsKkJIfmmVvaoFDA0Xd-wXBqZr53SpH5lFUz3J8yG3c5ZS9-axHvX9inOUsahhvJKqp_Bmt8HawVSjthMN0RLm2h0jgxW4E8Pjd5UBbOBEsBCymRbhe2DAcV8mQfEJzvb-L9GyFe_L55q4QyBLEXaPs43DRLs5l791yyhQf238Pd3RfyyQUSUlp_sp2SBGoDVQZtOTL1PfvuZacDV-THeWwo0O77Ack4vObkw",
+            "check_denylist": true,
+            "deny": true,
+            "ok": false,
+            "error": "TokenRevoked",
+            "message": "The token has been revoked."
+        },
+        {
+            "family": "user",
+            "name": "revocation_checked_active",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwic2NvcGUiOiJhY2Nlc3MifQ.VuAMeA3xPeTlmDG-WGr84v4r8A1ymaX5HVtjdV7Pjw5XMv_P0nKu-iHh9TJYaNrwVdFxXiaYWMFnMlJMcMuklWJxuw2lg76l0YUguOmTMg-vngvuKVsKkJIfmmVvaoFDA0Xd-wXBqZr53SpH5lFUz3J8yG3c5ZS9-axHvX9inOUsahhvJKqp_Bmt8HawVSjthMN0RLm2h0jgxW4E8Pjd5UBbOBEsBCymRbhe2DAcV8mQfEJzvb-L9GyFe_L55q4QyBLEXaPs43DRLs5l791yyhQf238Pd3RfyyQUSUlp_sp2SBGoDVQZtOTL1PfvuZacDV-THeWwo0O77Ack4vObkw",
+            "check_denylist": true,
+            "ok": true,
+            "claims": {
+                "iss": "jwt-issuer",
+                "aud": "web",
+                "sub": "user-1",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000900,
+                "jti": "11111111-1111-4111-8111-111111111111",
+                "scope": "access"
+            }
+        },
+        {
+            "family": "user",
+            "name": "revocation_without_jti",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwic2NvcGUiOiJhY2Nlc3MifQ.MuR7pDme1pacU_77JsWrQOmfXCCSJ3umkyiJiHf1oqpZr9RAu7oXd60QnI_ucwhZo7LeaIsfmX-o8lCwv5vNg4BnGNRTlKbpvpdXYssfAe2xBTgnX-FZjgYEkO3qoUXnQ9j56r2jHkxNFmCcnnsIIb_st8x10615aCXw9t7YNSFpIXcRJMXKEGQB8dgCyVEmPP9v3Lvc6NcrumZ-yCbevJe80v-losw-ZwpRuvIxkpPBGeAl0tunJJ_qPDY1AT01wM_8dLQVcF8bySGuF5_jpI3ab--m91PNWmpnO6yiLRQGZGZKnvrkA-gSvoEzfIxaYxFG7bxExtDutBFDL94VJQ",
+            "check_denylist": true,
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "The token carries no jti, so its revocation cannot be checked."
+        },
+        {
+            "family": "user",
+            "name": "revocation_empty_jti",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJqd3QtaXNzdWVyIiwiYXVkIjoid2ViIiwic3ViIjoidXNlci0xIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDkwMCwianRpIjoiIiwic2NvcGUiOiJhY2Nlc3MifQ.wvuK5xzhJHlvy3b5pDCRL-fPZI2aHrMBkEixmx9KDdg01aJQFwXL7WmZ55oi8TovglCtMEaEAZwICczEF74KUeJuMKLDOdnjV3TQy_ESyNfpuwA-iqZjBF19sAY451UywgAxjJxoGg0IT-SBKTM7uzvvL5XubP_Jl-wiK4QDb_4H_hOtcFIPN399B5L4A2q5SiUVz9CvZI5XI-Zjhc_7vDEZPPPbxc2womT31oIm0cGdPaci1gXJoNsDKyRhukr99Y-sA4mVV5D29v_YxU04awlPgYKvbtc5ln_i4nrkX--Q87ZgaePiAiEC-tblJGc-JFmNvuqBtAdqKXGAsBL5uw",
+            "check_denylist": true,
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "The token carries no jti, so its revocation cannot be checked."
+        },
+        {
+            "family": "service",
+            "name": "valid",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.loQN7iqp4AkfsXEWCYgFbYL0jT1xSUysoPr8EtHHa1I",
+            "ok": true,
+            "claims": {
+                "iss": "billing",
+                "aud": "auth",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000060,
+                "jti": "22222222-2222-4222-8222-222222222222",
+                "scope": "service"
+            }
+        },
+        {
+            "family": "service",
+            "name": "valid_allow_listed",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.loQN7iqp4AkfsXEWCYgFbYL0jT1xSUysoPr8EtHHa1I",
+            "issuers": [
+                "billing",
+                "geo"
+            ],
+            "ok": true,
+            "claims": {
+                "iss": "billing",
+                "aud": "auth",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000060,
+                "jti": "22222222-2222-4222-8222-222222222222",
+                "scope": "service"
+            }
+        },
+        {
+            "family": "service",
+            "name": "expired",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE2OTk5OTk5ODksImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.hF6izFEHI3zGarEK1L8ARsWepZiM9pvSYjK-0A6OtEc",
+            "ok": false,
+            "error": "TokenExpired",
+            "message": "The token has expired."
+        },
+        {
+            "family": "service",
+            "name": "wrong_scope",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoiYWNjZXNzIn0.QxqqKrccwgq32pjOul1HDZqZ-ARfshTV9cKYhMkOYHw",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token scope is not \"service\"."
+        },
+        {
+            "family": "service",
+            "name": "missing_scope",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiJ9.D7ut5hB4WpQgrX3fwrh9p_dbj8lsJz-u1xsX3DtMcBc",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token scope is not \"service\"."
+        },
+        {
+            "family": "service",
+            "name": "wrong_audience",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiZ2VvIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwic2NvcGUiOiJzZXJ2aWNlIn0.KOqrB8b1hWxRtsi7Faeq4tT0DM9B_-IKSS5uACRZBTQ",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token audience does not match this service."
+        },
+        {
+            "family": "service",
+            "name": "missing_issuer",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwic2NvcGUiOiJzZXJ2aWNlIn0.-Ha7VLVuJDd2zV29DihV1IH3781yy6ZYSStScoOQrfI",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token issuer is missing."
+        },
+        {
+            "family": "service",
+            "name": "empty_issuer",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiIiLCJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwic2NvcGUiOiJzZXJ2aWNlIn0.uN9zbtW0xKRHhxhsrvg8Hn7n5kyz0QYvwYMk3vvvdIc",
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token issuer is missing."
+        },
+        {
+            "family": "service",
+            "name": "not_allow_listed",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.loQN7iqp4AkfsXEWCYgFbYL0jT1xSUysoPr8EtHHa1I",
+            "issuers": [
+                "geo"
+            ],
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token issuer is not allow-listed."
+        },
+        {
+            "family": "service",
+            "name": "rs256_header",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.xLt9KXwiqtq_S2oa3_pIk-zEunAsFPRjVy4fZqiUfd-YabRt_6Ck-4hgqy3DdGXbYEz3H5T_3SIwg2k5kZodmdLiuFEBYFt2U5QPRvwCz-ZIe2GPe11LmxG11e9MzACTeY8zOUXBx5UsiRMYjKtUXAuwLg7nlEQYXjHih13wXgD1BXs0pQjJxBGj3q7cq5RCSs7qoTTXFzKsPszOzv7DjK0AnH0BEdL5e2TauK4m6pVRKSpDiWdXLDe0AeIYYH7b9YJCLcvqaaHiD9PV7U1IHcCMPBqEc8WQf7nq5kSmWT0c-1M0Q4cdoOiB6Tx0KoirVbqC7d51FD-Vs6cBqbmD6g",
+            "ok": false,
+            "error": "AlgorithmMismatch",
+            "message": "Token algorithm does not match the pinned algorithm."
+        },
+        {
+            "family": "service",
+            "name": "bad_signature",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSIsInN1YiI6InNvbWVvbmUtZWxzZSJ9.loQN7iqp4AkfsXEWCYgFbYL0jT1xSUysoPr8EtHHa1I",
+            "ok": false,
+            "error": "InvalidSignature",
+            "message": "HS256 signature verification failed."
+        },
+        {
+            "family": "service",
+            "name": "other_secret",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.cOHj6KGWlQmYB3PYPRpnmNzz251DlbH2wp3lcS-qYaY",
+            "ok": false,
+            "error": "InvalidSignature",
+            "message": "HS256 signature verification failed."
+        },
+        {
+            "family": "service",
+            "name": "too_long",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSIsInBhZCI6Inh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgifQ.8kso5GJjSm5PYKPGPLkKqUh4rGJsPQ5-_GcN2izysMU",
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token exceeds the maximum permitted length."
+        },
+        {
+            "family": "service",
+            "name": "revoked",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsImp0aSI6IjIyMjIyMjIyLTIyMjItNDIyMi04MjIyLTIyMjIyMjIyMjIyMiIsInNjb3BlIjoic2VydmljZSJ9.loQN7iqp4AkfsXEWCYgFbYL0jT1xSUysoPr8EtHHa1I",
+            "check_denylist": true,
+            "deny": true,
+            "ok": false,
+            "error": "TokenRevoked",
+            "message": "The token has been revoked."
+        },
+        {
+            "family": "service",
+            "name": "revocation_without_jti",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiaWxsaW5nIiwiYXVkIjoiYXV0aCIsImlhdCI6MTcwMDAwMDAwMCwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjE3MDAwMDAwNjAsInNjb3BlIjoic2VydmljZSJ9.QiCUcW0IbHGtq7ZBxTtfAlOSfMLYwRogy7LLSdUUn6Y",
+            "check_denylist": true,
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "The token carries no jti, so its revocation cannot be checked."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_valid",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnZW8iLCJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwic2NvcGUiOiJzZXJ2aWNlIn0.rlX27GsgwTPt8Zdkt4KmgzApYFnRCgIE6xqSjm6KmUI",
+            "per_issuer": true,
+            "ok": true,
+            "claims": {
+                "iss": "geo",
+                "aud": "auth",
+                "iat": 1700000000,
+                "nbf": 1700000000,
+                "exp": 1700000060,
+                "jti": "22222222-2222-4222-8222-222222222222",
+                "scope": "service"
+            }
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_unknown",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdHJhbmdlciIsImF1ZCI6ImF1dGgiLCJpYXQiOjE3MDAwMDAwMDAsIm5iZiI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMDYwLCJqdGkiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJzY29wZSI6InNlcnZpY2UifQ.P-zGACvSaUCyMB2yFNpxA6L0j9LTFavYQ13Tmh80seo",
+            "per_issuer": true,
+            "ok": false,
+            "error": "InvalidSignature",
+            "message": "HS256 signature verification failed."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_forged",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsb2dnZXIiLCJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwic2NvcGUiOiJzZXJ2aWNlIn0.nGdHDwMkHRw16P5rPOKTaGxLvZFa6XN8SBPw8KJZuOI",
+            "per_issuer": true,
+            "ok": false,
+            "error": "InvalidSignature",
+            "message": "HS256 signature verification failed."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_missing_iss",
+            "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJhdXRoIiwiaWF0IjoxNzAwMDAwMDAwLCJuYmYiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMDA2MCwianRpIjoiMjIyMjIyMjItMjIyMi00MjIyLTgyMjItMjIyMjIyMjIyMjIyIiwic2NvcGUiOiJzZXJ2aWNlIn0.EBI8S_PXcgB08sb34hda68iZX5uxvImSzbXolDflWsk",
+            "per_issuer": true,
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token issuer is missing."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_segments",
+            "token": "a.b",
+            "per_issuer": true,
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "A compact JWS must have exactly three segments."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_payload_not_base64",
+            "token": "e30.!!!.sig",
+            "per_issuer": true,
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token payload is not valid base64url."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_payload_not_json",
+            "token": "e30.bm9wZQ.sig",
+            "per_issuer": true,
+            "ok": false,
+            "error": "MalformedToken",
+            "message": "The token payload is not valid JSON."
+        },
+        {
+            "family": "service",
+            "name": "per_issuer_payload_list",
+            "token": "e30.WyJnZW8iXQ.sig",
+            "per_issuer": true,
+            "ok": false,
+            "error": "ClaimMismatch",
+            "message": "Service token issuer is missing."
+        }
+    ]
+}

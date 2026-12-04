@@ -1,39 +1,63 @@
-//! Package Template for Laravel Rust.
+//! RS256 user tokens, HS256 service tokens, request guards, a `jti` denylist and a recording
+//! fake for Laravel Rust, wire-compatible with the PHP `jwt-for-laravel`: a token either
+//! language mints verifies in the other.
 //!
 //! The public API comes in three layers that run the same code:
 //!
-//! - [`package_template()`]: the facade stand-in, resolving the [`PackageTemplateApi`] contract
-//!   from the container (a test can swap in [`PackageTemplateFake`]);
-//! - [`PackageTemplateManager`]: the contract's implementation, for dependency injection;
+//! - [`jwt()`]: the facade stand-in, resolving the [`JwtApi`] contract from the container (a
+//!   test can swap in [`JwtFake`]);
+//! - [`JwtManager`]: the contract's implementation, for dependency injection;
 //! - [`actions`]: the use cases themselves.
-//!
-//! Register [`PackageTemplateServiceProvider`] in your application:
 //!
 //! ```ignore
 //! Application::configure().with_providers(|providers| {
-//!     providers.add(package_template_for_rust_laravel::PackageTemplateServiceProvider);
+//!     providers.add(jwt_for_rust_laravel::JwtServiceProvider);
+//!     providers.add(jwt_for_rust_laravel::JwtGuardServiceProvider::<TokenUser>::new("users"));
 //! });
 //! ```
 
 use laravel::container::Inject;
 
 pub mod actions;
+mod claims;
+mod commands;
 mod config;
 mod contract;
+pub mod data;
+mod denylist;
+pub mod error;
+pub mod events;
 mod fake;
+mod guards;
+mod handles;
+pub mod jose;
+mod keys;
 mod manager;
 mod provider;
+mod support;
 
-pub use config::PackageTemplateConfig;
-pub use contract::PackageTemplateApi;
-pub use fake::PackageTemplateFake;
-pub use manager::PackageTemplateManager;
-pub use provider::PackageTemplateServiceProvider;
+pub use claims::Claims;
+pub use config::{JwtConfig, secret_map};
+pub use contract::JwtApi;
+pub use crypto_for_rust_laravel::jose::{Json, JsonObject};
+pub use data::{AccessTokenRequest, IssuedToken, MintRequest, Scope, ServiceTokenRequest, VerifyOptions};
+pub use denylist::{CacheDenylist, Denylist, InMemoryDenylist};
+pub use error::{JwtError, JwtErrorKind};
+pub use fake::{JwtFake, RecordedToken};
+pub use guards::{
+    ChecksPermissions, GuardOptions, GuardRegistry, GuardSettings, JwtGuard, JwtGuardServiceProvider, JwtUser,
+    ServiceGuard, ServiceIdentity, TokenUser, TokenVersion,
+};
+pub use handles::{GuardTokens, ServiceTokens};
+pub use keys::{Jwks, KeyRepository};
+pub use manager::JwtManager;
+pub use provider::JwtServiceProvider;
+pub use support::resolve_key_path;
 
-/// The translation namespace: `package-template::messages.greeting`.
-pub const NAMESPACE: &str = "package-template";
+/// The translation namespace: `jwt::errors.token_revoked`.
+pub const NAMESPACE: &str = "jwt";
 
 /// The package's API, as registered in the container: the manager, or a fake in tests.
-pub async fn package_template() -> laravel::Result<Inject<dyn PackageTemplateApi>> {
-    laravel::resolve::<dyn PackageTemplateApi>().await
+pub async fn jwt() -> laravel::Result<Inject<dyn JwtApi>> {
+    laravel::resolve::<dyn JwtApi>().await
 }

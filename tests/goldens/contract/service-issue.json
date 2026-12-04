@@ -1,0 +1,302 @@
+{
+    "context": {
+        "now": 1700000000,
+        "max_ttl": 3600,
+        "issuer": "billing"
+    },
+    "cases": [
+        {
+            "name": "reserved_claims",
+            "call": {
+                "claims": {
+                    "aud": "x",
+                    "sub": "y",
+                    "permissions": [],
+                    "org": 1
+                }
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: [aud, sub, permissions] are registered claims and cannot be supplied by a caller."
+        },
+        {
+            "name": "reserved_single",
+            "call": {
+                "claims": {
+                    "email_verified": true
+                }
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: [email_verified] are registered claims and cannot be supplied by a caller."
+        },
+        {
+            "name": "ttl_zero",
+            "call": {
+                "ttl": 0
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: a per-call service token ttl must be a whole number of seconds from 1 to 3600 (jwt.service.max_ttl)."
+        },
+        {
+            "name": "ttl_above_max",
+            "call": {
+                "ttl": 3601
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: a per-call service token ttl must be a whole number of seconds from 1 to 3600 (jwt.service.max_ttl)."
+        },
+        {
+            "name": "ttl_max",
+            "call": {
+                "ttl": 3600
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": true,
+            "expires_at": 1700003600
+        },
+        {
+            "name": "ttl_fractional",
+            "call": {
+                "ttl_ms": 1500
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: a per-call service token ttl must be a whole number of seconds from 1 to 3600 (jwt.service.max_ttl)."
+        },
+        {
+            "name": "subject_empty",
+            "call": {
+                "subject": ""
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: the service token subject is invalid — it is empty."
+        },
+        {
+            "name": "subject_blank",
+            "call": {
+                "subject": "   "
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: the service token subject is invalid — it is empty."
+        },
+        {
+            "name": "subject_too_long",
+            "call": {
+                "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: the service token subject is invalid — it is longer than 255 bytes."
+        },
+        {
+            "name": "subject_max",
+            "call": {
+                "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": true,
+            "expires_at": 1700000060
+        },
+        {
+            "name": "subject_control",
+            "call": {
+                "subject": "run\n1"
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: the service token subject is invalid — it contains a control character."
+        },
+        {
+            "name": "subject_tab",
+            "call": {
+                "subject": "run\t1"
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: the service token subject is invalid — it contains a control character."
+        },
+        {
+            "name": "subject_padded",
+            "call": {
+                "subject": " run-1"
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: the service token subject is invalid — it has leading or trailing whitespace."
+        },
+        {
+            "name": "subject_unicode",
+            "call": {
+                "subject": "běh-1"
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": true,
+            "expires_at": 1700000060
+        },
+        {
+            "name": "no_audience",
+            "call": {
+                "audience": null
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: no audience given and JWT_SERVICE_AUDIENCE is not set."
+        },
+        {
+            "name": "empty_audience",
+            "call": {
+                "audience": ""
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: no audience given and JWT_SERVICE_AUDIENCE is not set."
+        },
+        {
+            "name": "default_audience",
+            "call": {
+                "audience": null
+            },
+            "config": {
+                "secret": "static-parity-service-secret-0123456789",
+                "default_audience": "geo"
+            },
+            "ok": true,
+            "expires_at": 1700000060
+        },
+        {
+            "name": "no_secret",
+            "call": [],
+            "config": [],
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: SERVICE_JWT_SECRET is not set."
+        },
+        {
+            "name": "short_secret",
+            "call": [],
+            "config": {
+                "secret": "too-short"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: The HMAC secret must be at least 32 random bytes; generate one with `openssl rand -base64 48`."
+        },
+        {
+            "name": "pem_secret",
+            "call": [],
+            "config": {
+                "secret": "-----BEGIN PUBLIC KEY-----\nMIIB\n-----END PUBLIC KEY-----"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: A PEM-encoded key cannot be used as an HMAC secret."
+        },
+        {
+            "name": "repeated_secret",
+            "call": [],
+            "config": {
+                "secret": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: The HMAC secret is a single repeated byte; use at least 32 random bytes."
+        },
+        {
+            "name": "own_issuer_missing",
+            "call": [],
+            "config": {
+                "secrets": {
+                    "logger": "per-issuer-parity-secret-for-logger-0123456789",
+                    "geo": "per-issuer-parity-secret-for-geo-0123456789abcdef"
+                }
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: SERVICE_JWT_SECRETS has no entry for this service's own issuer [billing]."
+        },
+        {
+            "name": "own_issuer_mapped",
+            "call": [],
+            "config": {
+                "secrets": {
+                    "logger": "per-issuer-parity-secret-for-logger-0123456789",
+                    "geo": "per-issuer-parity-secret-for-geo-0123456789abcdef"
+                },
+                "issuer": "geo"
+            },
+            "ok": true,
+            "expires_at": 1700000060
+        },
+        {
+            "name": "no_issuer",
+            "call": [],
+            "config": {
+                "secret": "static-parity-service-secret-0123456789",
+                "issuer": ""
+            },
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: JWT_SERVICE_ISSUER is not set and no service name (JWT_SERVICE_NAME) could be derived."
+        },
+        {
+            "name": "ttl_checked_before_secret",
+            "call": {
+                "ttl": 0
+            },
+            "config": [],
+            "ok": false,
+            "error": "ServiceAuthMisconfigured",
+            "message": "Service token auth is misconfigured: a per-call service token ttl must be a whole number of seconds from 1 to 3600 (jwt.service.max_ttl)."
+        }
+    ]
+}

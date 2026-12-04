@@ -1,62 +1,76 @@
 //! The README's usage example, run as written.
 
-use std::sync::Arc;
+mod common;
 
-use laravel::testing::prelude::*;
-use package_template_for_rust_laravel::{
-    PackageTemplateApi, PackageTemplateFake, PackageTemplateServiceProvider, package_template,
+use jwt_for_rust_laravel::{
+    AccessTokenRequest, JwtGuard, JwtGuardServiceProvider, JwtServiceProvider, ServiceTokenRequest, TokenUser, jwt,
 };
-use package_toolkit_for_rust_laravel::locale;
+use laravel::auth::{Authenticatable, Authenticate};
+use laravel::testing::prelude::*;
 
-fn create() -> Application {
-    testing_for_rust_laravel::app::configure(env!("CARGO_MANIFEST_DIR"), PackageTemplateServiceProvider).create()
+async fn me(Authenticated(user): Authenticated<TokenUser>) -> String {
+    user.auth_id()
 }
 
-fn create_repeating() -> Application {
-    testing_for_rust_laravel::app::configure(env!("CARGO_MANIFEST_DIR"), PackageTemplateServiceProvider)
-        .with_envs([("PACKAGE_TEMPLATE_REPEAT", "2")])
+fn create() -> Application {
+    testing_for_rust_laravel::app::configure(common::DIR, JwtServiceProvider)
+        .with_envs(common::envs())
+        .with_providers(|providers| {
+            providers.add(JwtGuardServiceProvider::<TokenUser>::new("users"));
+        })
+        .with_routing(|routing, _| {
+            routing.api(|route| {
+                route
+                    .middleware(Authenticate::via::<JwtGuard<TokenUser>>())
+                    .group(|route| {
+                        route.get("/me", me);
+                    });
+            });
+        })
         .create()
 }
 
 #[laravel::test(app = create)]
 async fn the_readme_example_works(app: Application) -> laravel::Result<()> {
-    let _ = &app;
-    assert_eq!(package_template().await?.greet("Ada").await?, "Hello, Ada!");
+    // At login: an RS256 access token for JWT_ISSUER / JWT_AUDIENCE.
+    let token = jwt()
+        .await?
+        .mint_access_token(
+            AccessTokenRequest::new("user-1")
+                .email("ada@example.com", true)
+                .permissions(["posts.view"]),
+        )
+        .await?;
 
-    locale::set("sk");
-    assert_eq!(package_template().await?.greet("Ada").await?, "Ahoj, Ada!");
-    Ok(())
-}
+    // Calling another service: a short-lived HS256 token addressed to it.
+    let call = jwt()
+        .await?
+        .services()
+        .issue(ServiceTokenRequest::to("billing"))
+        .await?;
 
-#[laravel::test(app = create_repeating)]
-async fn the_greeting_repeats_as_configured(app: Application) -> laravel::Result<()> {
-    let _ = &app;
-    assert_eq!(package_template().await?.greet("Ada").await?, "Hello, Ada! Hello, Ada!");
-    Ok(())
-}
-
-#[laravel::test(app = create)]
-async fn the_fake_records_calls(app: Application) -> laravel::Result<()> {
-    let fake = Arc::new(PackageTemplateFake::default());
-    app.swap_as(fake.clone() as Arc<dyn PackageTemplateApi>);
-    fake.assert_nothing_greeted();
-
-    assert_eq!(package_template().await?.greet("Ada").await?, "greeted Ada");
-    fake.assert_greeted("Ada");
-    assert_eq!(fake.greeted(), vec!["Ada".to_owned()]);
+    app.get("/api/me")
+        .token(&token.token)
+        .await
+        .assert_ok()
+        .assert_see("user-1");
+    assert_eq!(call.token.split('.').count(), 3);
     Ok(())
 }
 
 #[test]
-#[should_panic(expected = "wasn't greeted")]
-fn the_fake_fails_on_a_missing_call() {
-    PackageTemplateFake::default().assert_greeted("Ada");
-}
-
-#[test]
-#[should_panic(expected = "PACKAGE_TEMPLATE_REPEAT")]
-fn an_out_of_range_setting_stops_the_app() {
-    let _ = testing_for_rust_laravel::app::configure(env!("CARGO_MANIFEST_DIR"), PackageTemplateServiceProvider)
-        .with_envs([("PACKAGE_TEMPLATE_REPEAT", "9")])
-        .create();
+fn the_readme_shows_the_example_it_tests() {
+    let readme = std::fs::read_to_string(format!("{}/README.md", common::DIR)).unwrap();
+    let test = std::fs::read_to_string(format!("{}/tests/readme.rs", common::DIR)).unwrap();
+    for line in [
+        "providers.add(JwtGuardServiceProvider::<TokenUser>::new(\"users\"));",
+        "route.middleware(Authenticate::via::<JwtGuard<TokenUser>>()).group(|route| {",
+        "AccessTokenRequest::new(\"user-1\")",
+        ".email(\"ada@example.com\", true)",
+        ".permissions([\"posts.view\"]),",
+        ".issue(ServiceTokenRequest::to(\"billing\"))",
+    ] {
+        assert!(readme.contains(line), "README lacks {line}");
+        assert!(test.contains(line), "the test lacks {line}");
+    }
 }
