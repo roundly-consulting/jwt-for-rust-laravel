@@ -8,7 +8,6 @@ use package_toolkit_for_rust_laravel::translation;
 
 use crate::config::Settings;
 use crate::denylist::{CacheDenylist, Denylist};
-use crate::error::JwtError;
 use crate::guards::{GuardRegistry, ServiceGuard};
 use crate::{JwtApi, JwtManager, NAMESPACE};
 
@@ -29,7 +28,6 @@ impl ServiceProvider for JwtServiceProvider {
     fn register(&self, app: &mut Registrar) {
         translation::register(NAMESPACE, &LANG);
         app.discover(env!("CARGO_CRATE_NAME"));
-        app.errors().dont_report::<JwtError>();
         app.instance(GuardRegistry::default());
         app.instance(ServiceGuard::default());
         app.singleton_as(|_| async {

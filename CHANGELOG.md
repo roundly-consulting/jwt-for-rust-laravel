@@ -6,8 +6,16 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 
 ## Unreleased
 
+### Fixed
+
+- 500-class `JwtError`s are reported again (the provider no longer calls `dont_report`).
+- A second `jwt` guard for the same user type stops the boot instead of replacing the first guard's settings.
+- `IssuedToken`'s `Debug` redacts the bearer token.
+
 ### Added
 
+- `JWT_AUTHORIZE_FROM_CLAIMS` with `authorize_from_claims` / `authorize_from_token` for a policy's `before`
+  (PHP's `Gate::before` claim authorization).
 - Port of `jwt-for-laravel` 2.1.0: RS256 user tokens (access, `2fa_pending`, `email_verify`, custom scopes) with
   `kid`, HS256 service tokens (shared or per-issuer secrets, per-call TTL and subject, issuer allow-list), and a
   wire format pinned byte for byte by the PHP twin's contract goldens.

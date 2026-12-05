@@ -16,7 +16,8 @@
 //!     });
 //! ```
 
-use std::collections::BTreeMap;
+use std::any::TypeId;
+use std::collections::{BTreeMap, HashMap};
 use std::future::Future;
 use std::marker::PhantomData;
 use std::sync::RwLock;
@@ -81,6 +82,7 @@ impl GuardOptions {
 #[derive(Debug, Default)]
 pub struct GuardRegistry {
     guards: RwLock<BTreeMap<String, GuardOptions>>,
+    users: RwLock<HashMap<TypeId, String>>,
 }
 
 impl GuardRegistry {
@@ -98,6 +100,23 @@ impl GuardRegistry {
             )));
         }
         guards.insert(name.to_owned(), options);
+        Ok(())
+    }
+
+    /// Claims host user type `user` for guard `name`. A `JwtGuard<U>` is bound by type, so a
+    /// second guard for the same `U` would replace the first one's settings for every route.
+    pub(crate) fn claim_user_type(&self, user: TypeId, name: &str) -> Result<(), JwtError> {
+        let mut users = self
+            .users
+            .write()
+            .map_err(|_| JwtError::JwtMisconfigured(JwtMisconfigured::DuplicateGuard(name.to_owned())))?;
+        if let Some(first) = users.get(&user) {
+            return Err(JwtError::JwtMisconfigured(JwtMisconfigured::SharedUserType {
+                first: first.clone(),
+                second: name.to_owned(),
+            }));
+        }
+        users.insert(user, name.to_owned());
         Ok(())
     }
 
@@ -308,12 +327,16 @@ async fn authenticate<U: JwtUser>(name: &str, token: &str) -> laravel::Result<Op
         TokenVersion::Current(version) => claims.has("tv") && claims.int("tv").is_ok_and(|tv| tv == version),
         TokenVersion::Unavailable => false,
     };
-    Ok(fresh.then_some((user, claims)))
+    if !fresh {
+        return Ok(None);
+    }
+    crate::authorization::remember::<U>(subject, &claims);
+    Ok(Some((user, claims)))
 }
 
 /// An id as the string a `sub` compares to: a string as is, an integer in decimal; anything
 /// else has no such form.
-fn identifier<I: serde::Serialize>(id: &I) -> Option<String> {
+pub(crate) fn identifier<I: serde::Serialize>(id: &I) -> Option<String> {
     match serde_json::to_value(id).ok()? {
         serde_json::Value::String(id) => Some(id),
         serde_json::Value::Number(number) if number.is_i64() || number.is_u64() => Some(number.to_string()),
@@ -323,6 +346,9 @@ fn identifier<I: serde::Serialize>(id: &I) -> Option<String> {
 
 /// Registers a `jwt` guard for host user type `U` under a name (PHP's `auth.guards.<name>` with
 /// `driver => jwt`). Add it after [`JwtServiceProvider`](crate::JwtServiceProvider).
+///
+/// One guard per user type: a second guard for the same `U`, or a second guard of the same name,
+/// stops the boot.
 pub struct JwtGuardServiceProvider<U> {
     name: String,
     options: GuardOptions,
@@ -379,9 +405,9 @@ impl<U: JwtUser> ServiceProvider for JwtGuardServiceProvider<U> {
     }
 
     async fn boot(&self, app: &Container) -> laravel::Result<()> {
-        app.resolve::<GuardRegistry>()
-            .await?
-            .register(&self.name, self.options.clone())?;
+        let registry = app.resolve::<GuardRegistry>().await?;
+        registry.register(&self.name, self.options.clone())?;
+        registry.claim_user_type(TypeId::of::<U>(), &self.name)?;
         Ok(())
     }
 }

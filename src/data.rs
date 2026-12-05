@@ -68,8 +68,8 @@ impl From<Scope> for String {
     }
 }
 
-/// A freshly minted or issued token.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// A freshly minted or issued token. Its `Debug` redacts the bearer token.
+#[derive(Clone, PartialEq, Eq)]
 pub struct IssuedToken {
     /// The compact JWS.
     pub token: String,
@@ -77,6 +77,16 @@ pub struct IssuedToken {
     pub expires_at: Timestamp,
     /// Its `jti`.
     pub jti: String,
+}
+
+impl std::fmt::Debug for IssuedToken {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("IssuedToken")
+            .field("token", &"[redacted]")
+            .field("expires_at", &self.expires_at)
+            .field("jti", &self.jti)
+            .finish()
+    }
 }
 
 /// A user token of any scope: what [`JwtApi::mint`](crate::JwtApi::mint) signs.

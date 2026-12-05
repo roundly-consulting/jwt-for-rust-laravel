@@ -112,6 +112,13 @@ pub struct JwtConfig {
     /// empty allows any).
     #[env("JWT_SERVICE_ISSUERS")]
     pub service_issuers: Option<String>,
+
+    /// Whether [`authorize_from_claims`](crate::authorize_from_claims) and
+    /// [`authorize_from_token`](crate::authorize_from_token) grant abilities from a token's
+    /// `permissions` claim (`JWT_AUTHORIZE_FROM_CLAIMS`, off by default; a value that isn't a
+    /// boolean stops the application).
+    #[env("JWT_AUTHORIZE_FROM_CLAIMS", default = false)]
+    pub authorize_from_claims: bool,
 }
 
 /// The effective settings, resolved once from the config section and the `app` section.

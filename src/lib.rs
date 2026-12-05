@@ -19,6 +19,7 @@
 use laravel::container::Inject;
 
 pub mod actions;
+mod authorization;
 mod claims;
 mod commands;
 mod config;
@@ -36,6 +37,7 @@ mod manager;
 mod provider;
 mod support;
 
+pub use authorization::{authorize_from_claims, authorize_from_token};
 pub use claims::Claims;
 pub use config::{JwtConfig, secret_map};
 pub use contract::JwtApi;

@@ -383,6 +383,17 @@ pub enum JwtMisconfigured {
     /// Two guard providers registered the same name.
     #[error("Auth guard [{0}] is registered more than once.")]
     DuplicateGuard(String),
+    /// Two guard providers registered the same host user type: guards are addressed by type,
+    /// so the second would silently replace the first.
+    #[error(
+        "Auth guards [{first}] and [{second}] authenticate the same user type; give each jwt guard its own user type."
+    )]
+    SharedUserType {
+        /// The guard registered first.
+        first: String,
+        /// The guard registered second.
+        second: String,
+    },
     /// An access-token request names another audience than the guard's.
     #[error("The access-token request names audience [{requested}], but jwt guard [{guard}] mints for [{expected}].")]
     ConflictingAudience {
