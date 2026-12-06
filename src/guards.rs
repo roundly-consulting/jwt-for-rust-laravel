@@ -269,7 +269,7 @@ impl<U: JwtUser> JwtGuard<U> {
     ///
     /// Fails as the guard does: on a key that can't be loaded or a misconfiguration.
     pub async fn claims(request: &Request) -> laravel::Result<Option<Claims>> {
-        let guard = laravel::resolve::<Self>().await?;
+        let guard = package_toolkit_for_rust_laravel::app::resolve::<Self>().await?;
         Ok(guard.resolve(request).await?.map(|(_, claims)| claims))
     }
 
@@ -484,7 +484,7 @@ impl ServiceGuard {
     ///
     /// Fails as the guard does, on a misconfiguration.
     pub async fn claims(request: &Request) -> laravel::Result<Option<Claims>> {
-        let guard = laravel::resolve::<Self>().await?;
+        let guard = package_toolkit_for_rust_laravel::app::resolve::<Self>().await?;
         Ok(guard.user(request).await?.map(|identity| identity.claims))
     }
 }

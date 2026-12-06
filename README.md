@@ -73,7 +73,7 @@ let call = jwt()
     .await?;
 ```
 
-Run `cargo run -- jwt:generate-keys` once to write the key pair.
+Run `laravel jwt:generate-keys` once to write the key pair.
 
 <!-- roundly-docs:start -->
 ## Documentation

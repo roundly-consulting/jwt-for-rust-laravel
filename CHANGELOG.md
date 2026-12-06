@@ -8,12 +8,17 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 
 ### Fixed
 
+- `jwt()`, the guards' lookups and `JwtManager::current()` / `from_config()` return an error
+  outside an application instead of panicking.
+- The README and the missing-private-key error name the console command as
+  `laravel jwt:generate-keys`.
 - 500-class `JwtError`s are reported again (the provider no longer calls `dont_report`).
 - A second `jwt` guard for the same user type stops the boot instead of replacing the first guard's settings.
 - `IssuedToken`'s `Debug` redacts the bearer token.
 
 ### Added
 
+- `async_trait` re-exported at the crate root, for your own `Denylist`.
 - `JWT_AUTHORIZE_FROM_CLAIMS` with `authorize_from_claims` / `authorize_from_token` for a policy's `before`
   (PHP's `Gate::before` claim authorization).
 - Port of `jwt-for-laravel` 2.1.0: RS256 user tokens (access, `2fa_pending`, `email_verify`, custom scopes) with

@@ -336,7 +336,7 @@ pub enum MalformedToken {
 pub enum KeyLoadFailed {
     /// No private key at the path.
     #[error(
-        "JWT private key not found at [{0}]. Run `jwt:generate-keys` on the issuer app, or set JWT_PRIVATE_KEY_PATH."
+        "JWT private key not found at [{0}]. Run `laravel jwt:generate-keys` on the issuer app, or set JWT_PRIVATE_KEY_PATH."
     )]
     PrivateKeyMissing(String),
     /// No public key at the path.

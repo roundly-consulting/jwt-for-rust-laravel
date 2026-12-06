@@ -123,9 +123,7 @@ impl Claims {
     /// The `sub` claim as a canonical integer key (`"42"`, not `"042"`, `"+42"` or `" 42"`), for
     /// a host whose users have integer ids. `None` when it is absent or not one.
     pub fn subject_key(&self) -> Option<i64> {
-        let subject = self.get_str("sub")?;
-        let key = subject.parse::<i64>().ok()?;
-        (key.to_string() == subject).then_some(key)
+        package_toolkit_for_rust_laravel::reference::parse_int_key(self.get_str("sub")?)
     }
 
     /// Whether the `permissions` claim lists `ability` (exactly). For claim-based authorization

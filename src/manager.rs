@@ -38,8 +38,11 @@ impl std::fmt::Debug for JwtManager {
 impl JwtManager {
     /// The manager of the running application: its settings and key files.
     ///
-    /// Fails when the settings are invalid (a malformed `SERVICE_JWT_SECRETS`).
+    /// Fails outside a running application
+    /// ([`NoApplication`](package_toolkit_for_rust_laravel::app::NoApplication)) and when the
+    /// settings are invalid (a malformed `SERVICE_JWT_SECRETS`).
     pub fn current() -> Result<Self, JwtError> {
+        package_toolkit_for_rust_laravel::app::ensure_running("JwtManager::current()")?;
         let settings = Settings::current()?;
         let keys = Self::key_files(&settings);
         Self::from_parts(settings, keys, None)
@@ -48,8 +51,11 @@ impl JwtManager {
     /// A manager over `config` (with the running application's name and paths) and its own
     /// cache denylist, for a host that builds one itself.
     ///
-    /// Fails when the settings are invalid (a malformed `SERVICE_JWT_SECRETS`).
+    /// Fails outside a running application
+    /// ([`NoApplication`](package_toolkit_for_rust_laravel::app::NoApplication)) and when the
+    /// settings are invalid (a malformed `SERVICE_JWT_SECRETS`).
     pub fn from_config(config: &JwtConfig) -> Result<Self, JwtError> {
+        package_toolkit_for_rust_laravel::app::ensure_running("JwtManager::from_config()")?;
         let settings = Settings::of(config)?;
         let keys = Self::key_files(&settings);
         let denylist = CacheDenylist::new(
@@ -150,12 +156,14 @@ impl JwtApi for JwtManager {
     async fn denylist(&self) -> Result<Arc<dyn Denylist>, JwtError> {
         match &self.denylist {
             Some(denylist) => Ok(Arc::clone(denylist)),
-            None => Ok(laravel::resolve::<dyn Denylist>().await?.into()),
+            None => Ok(package_toolkit_for_rust_laravel::app::resolve::<dyn Denylist>()
+                .await?
+                .into()),
         }
     }
 
     async fn guard_settings(&self, name: &str) -> Result<GuardSettings, JwtError> {
-        let registry = laravel::resolve::<GuardRegistry>().await?;
+        let registry = package_toolkit_for_rust_laravel::app::resolve::<GuardRegistry>().await?;
         let options = registry
             .options(name)
             .ok_or_else(|| JwtError::JwtMisconfigured(JwtMisconfigured::NotAJwtGuard(name.to_owned())))?;

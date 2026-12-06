@@ -56,10 +56,18 @@ pub use manager::JwtManager;
 pub use provider::JwtServiceProvider;
 pub use support::resolve_key_path;
 
+/// For your own [`Denylist`].
+pub use package_toolkit_for_rust_laravel::async_trait;
+
 /// The translation namespace: `jwt::errors.token_revoked`.
 pub const NAMESPACE: &str = "jwt";
 
 /// The package's API, as registered in the container: the manager, or a fake in tests.
+///
+/// # Errors
+///
+/// [`NoApplication`](package_toolkit_for_rust_laravel::app::NoApplication) outside an
+/// application, or when the provider isn't registered.
 pub async fn jwt() -> laravel::Result<Inject<dyn JwtApi>> {
-    laravel::resolve::<dyn JwtApi>().await
+    package_toolkit_for_rust_laravel::app::resolve::<dyn JwtApi>().await
 }
