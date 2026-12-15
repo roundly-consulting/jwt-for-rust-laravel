@@ -9,7 +9,7 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 ### Fixed
 
 - In per-issuer mode a service token from an unknown issuer runs its random key through the same secret
-  check a known issuer's secret does (PHP's `hmac(\$unknownIssuerSecret)`), so both paths do the same work.
+  check a known issuer's secret does (PHP's `hmac($unknownIssuerSecret)`), so both paths do the same work.
 - `JwtFake` keeps a host-registered `Denylist` (recording denials through it) and uses its in-memory one only
   in place of the package's cache denylist, as PHP's `useInMemoryDenylist` does.
 - An `AccessTokenRequest` whose public `ttl`, `session_id` or `auth_methods` field is set directly to an

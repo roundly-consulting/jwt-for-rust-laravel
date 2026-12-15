@@ -53,12 +53,11 @@ impl VerifyServiceToken {
         // An unknown issuer's random key goes through the same `hmac()` check a known issuer's
         // secret does (PHP: `hmac($this->unknownIssuerSecret)`), so the two paths cost the same.
         let unknown;
-        let key = match issuer_secret.as_ref() {
-            Some(secret) => secret,
-            None => {
-                unknown = hmac(self.unknown_issuer_secret.expose())?;
-                &unknown
-            }
+        let key = if let Some(secret) = issuer_secret.as_ref() {
+            secret
+        } else {
+            unknown = hmac(self.unknown_issuer_secret.expose())?;
+            &unknown
         };
         let claims = Decoder.decode(
             token,
