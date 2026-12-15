@@ -24,6 +24,13 @@ pub trait Denylist: Send + Sync {
     async fn deny_token(&self, token: &IssuedToken) -> Result<(), JwtError> {
         self.deny(&token.jti, token.expires_at).await
     }
+
+    /// Whether this is the package's own [`CacheDenylist`], which the fake replaces with an
+    /// in-memory one (a host's own denylist is kept, as PHP's `useInMemoryDenylist` does).
+    #[doc(hidden)]
+    fn is_package_cache(&self) -> bool {
+        false
+    }
 }
 
 /// The denylist on a cache store: `prefix + jti`, kept until `until + leeway`.
@@ -54,6 +61,10 @@ impl CacheDenylist {
 
 #[async_trait]
 impl Denylist for CacheDenylist {
+    fn is_package_cache(&self) -> bool {
+        true
+    }
+
     async fn has(&self, jti: &str) -> Result<bool, JwtError> {
         Ok(self.repository()?.has(&format!("{}{jti}", self.prefix)).await?)
     }

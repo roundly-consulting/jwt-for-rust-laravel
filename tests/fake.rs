@@ -227,3 +227,32 @@ async fn assert_nothing_denied_fails_after_a_denial(app: Application) {
     fake.denylist().await.unwrap().deny_token(&token).await.unwrap();
     fake.assert_nothing_denied();
 }
+
+/// A host's own denylist that already holds `held`.
+struct HostDenylist(jwt_for_rust_laravel::InMemoryDenylist);
+
+#[jwt_for_rust_laravel::async_trait]
+impl jwt_for_rust_laravel::Denylist for HostDenylist {
+    async fn has(&self, jti: &str) -> Result<bool, JwtError> {
+        self.0.has(jti).await
+    }
+
+    async fn deny(&self, jti: &str, until: laravel::time::Timestamp) -> Result<(), JwtError> {
+        self.0.deny(jti, until).await
+    }
+}
+
+#[laravel::test(app = create)]
+async fn the_fake_keeps_a_host_denylist_and_records_through_it(app: Application) -> laravel::Result<()> {
+    let host = Arc::new(HostDenylist(jwt_for_rust_laravel::InMemoryDenylist::new(0)));
+    let until = laravel::time::Timestamp::from_second(laravel::now().timestamp().as_second() + 600)?;
+    jwt_for_rust_laravel::Denylist::deny(&*host, "held", until).await?;
+    app.swap_as(host.clone() as Arc<dyn jwt_for_rust_laravel::Denylist>);
+    let fake = fake(&app);
+
+    assert!(jwt().await?.denylist().await?.has("held").await?);
+    jwt().await?.denylist().await?.deny("fresh", until).await?;
+    assert!(jwt_for_rust_laravel::Denylist::has(&*host, "fresh").await?);
+    fake.assert_denied(Some("fresh"));
+    Ok(())
+}

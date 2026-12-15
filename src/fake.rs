@@ -36,7 +36,8 @@ pub struct RecordedToken {
 /// A recording, still-performing stand-in for the package's API.
 ///
 /// Tokens are really signed and verified, with an in-memory key pair instead of key files and an
-/// in-memory denylist instead of a cache store; a missing `JWT_ISSUER` / `JWT_AUDIENCE` / service
+/// in-memory denylist instead of the package's cache store (a host's own registered `Denylist` is
+/// kept, and recorded through); a missing `JWT_ISSUER` / `JWT_AUDIENCE` / service
 /// secret is filled with a test value. Every mint, service-token issue and denial is recorded for
 /// the `assert_*` helpers, whichever handle it came through.
 ///
@@ -367,7 +368,9 @@ impl JwtApi for JwtFake {
     }
 }
 
-/// The fake's in-memory denylist, recording each denied `jti`.
+/// The fake's denylist, recording each denied `jti`: the host's own registered denylist when it
+/// has one, else an in-memory one in place of the package's cache store (PHP's
+/// `useInMemoryDenylist`).
 struct RecordingDenylist {
     inner: InMemoryDenylist,
     denied: Mutex<Vec<String>>,
@@ -377,18 +380,33 @@ impl RecordingDenylist {
     fn denied(&self) -> Vec<String> {
         self.denied.lock().map_or_else(|_| Vec::new(), |denied| denied.clone())
     }
+
+    /// The host's own denylist, when the running application registers one.
+    async fn host(&self) -> Option<laravel::container::Inject<dyn Denylist>> {
+        if !package_toolkit_for_rust_laravel::app::is_running() {
+            return None;
+        }
+        let registered = laravel::resolve::<dyn Denylist>().await.ok()?;
+        (!registered.is_package_cache()).then_some(registered)
+    }
 }
 
 #[async_trait]
 impl Denylist for RecordingDenylist {
     async fn has(&self, jti: &str) -> Result<bool, JwtError> {
-        self.inner.has(jti).await
+        match self.host().await {
+            Some(host) => host.has(jti).await,
+            None => self.inner.has(jti).await,
+        }
     }
 
     async fn deny(&self, jti: &str, until: Timestamp) -> Result<(), JwtError> {
         if let Ok(mut denied) = self.denied.lock() {
             denied.push(jti.to_owned());
         }
-        self.inner.deny(jti, until).await
+        match self.host().await {
+            Some(host) => host.deny(jti, until).await,
+            None => self.inner.deny(jti, until).await,
+        }
     }
 }

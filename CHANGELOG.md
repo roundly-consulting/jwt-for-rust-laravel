@@ -8,6 +8,8 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 
 ### Fixed
 
+- `JwtFake` keeps a host-registered `Denylist` (recording denials through it) and uses its in-memory one only
+  in place of the package's cache denylist, as PHP's `useInMemoryDenylist` does.
 - An `AccessTokenRequest` whose public `ttl`, `session_id` or `auth_methods` field is set directly to an
   invalid value is refused like the builders' (`InvalidRequest`), instead of minting `exp == iat`, `"sid":""`
   or an empty `amr`.
