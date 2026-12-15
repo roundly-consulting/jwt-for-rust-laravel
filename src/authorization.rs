@@ -15,6 +15,9 @@
 //! Both return `Some(true)` on a grant and `None` otherwise (never `Some(false)`), so the
 //! policy's own method still decides on a miss, as PHP's hook returns `null`.
 
+use std::any::TypeId;
+use std::hash::{DefaultHasher, Hash, Hasher};
+
 use laravel::auth::Authenticatable;
 use laravel::context::{self, Context};
 use serde::{Deserialize, Serialize};
@@ -47,7 +50,7 @@ pub fn authorize_from_token<U: Authenticatable>(user: &U, ability: &str) -> Opti
         return None;
     }
     let subject = identifier(&user.auth_id())?;
-    let user_type = std::any::type_name::<U>();
+    let user_type = user_key::<U>();
     context::get_hidden::<Vec<Grant>>(GRANTS)?
         .iter()
         .any(|grant| {
@@ -62,10 +65,11 @@ pub fn authorize_from_token<U: Authenticatable>(user: &U, ability: &str) -> Opti
 const GRANTS: &str = "jwt.authorize_from_claims";
 
 /// Remembers the permissions of the token a `jwt` guard just authenticated a `U` with, as a
-/// hidden context value. A job dispatched from the request carries it along, but only a request
-/// context reads it, so it never grants outside the request.
+/// hidden context value, only while `JWT_AUTHORIZE_FROM_CLAIMS` is on. A job dispatched from the
+/// request carries it along, but only a request context reads it, so it never grants outside the
+/// request. The user type is stored as an opaque key, never as a Rust type path.
 pub(crate) fn remember<U: 'static>(subject: &str, claims: &Claims) {
-    if !in_request() {
+    if !in_request() || !enabled() {
         return;
     }
     let permissions = if claims.has("permissions") {
@@ -75,11 +79,19 @@ pub(crate) fn remember<U: 'static>(subject: &str, claims: &Claims) {
     };
     let mut grants = context::get_hidden::<Vec<Grant>>(GRANTS).unwrap_or_default();
     grants.push(Grant {
-        user: std::any::type_name::<U>().to_owned(),
+        user: user_key::<U>(),
         subject: subject.to_owned(),
         permissions,
     });
     context::add_hidden(GRANTS, grants);
+}
+
+/// An opaque key for user type `U`, unique within this build (`type_name` isn't unique, and it
+/// would put a Rust type path into the hidden context that queued jobs carry).
+fn user_key<U: 'static>() -> String {
+    let mut hasher = DefaultHasher::new();
+    TypeId::of::<U>().hash(&mut hasher);
+    format!("{:016x}", hasher.finish())
 }
 
 fn in_request() -> bool {

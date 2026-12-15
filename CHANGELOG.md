@@ -8,6 +8,8 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 
 ### Fixed
 
+- A `jwt` guard keeps the token's grants in hidden context only while `JWT_AUTHORIZE_FROM_CLAIMS` is on,
+  and keys them by an opaque user-type id instead of a Rust type path (queued jobs carry hidden context).
 - `jwt()`, the guards' lookups and `JwtManager::current()` / `from_config()` return an error
   outside an application instead of panicking.
 - The README and the missing-private-key error name the console command as

@@ -106,6 +106,14 @@ async fn abilities(Authenticated(user): Authenticated<Member>) -> laravel::Resul
     ))
 }
 
+/// What the guard left in the request's hidden context (which queued jobs carry along).
+async fn hidden(Authenticated(_user): Authenticated<Member>) -> laravel::Result<String> {
+    Ok(
+        laravel::context::get_hidden::<serde_json::Value>("jwt.authorize_from_claims")
+            .map_or_else(|| "none".to_owned(), |value| value.to_string()),
+    )
+}
+
 fn configure(on: bool) -> laravel::foundation::ApplicationBuilder {
     common::configure()
         .with_envs([("JWT_AUTHORIZE_FROM_CLAIMS", if on { "true" } else { "false" })])
@@ -118,6 +126,7 @@ fn configure(on: bool) -> laravel::foundation::ApplicationBuilder {
                     .middleware(Authenticate::via::<JwtGuard<Member>>())
                     .group(|route| {
                         route.get("/abilities", abilities);
+                        route.get("/hidden", hidden);
                     });
             });
         })
@@ -221,4 +230,33 @@ fn a_switch_that_is_not_a_boolean_stops_the_application() {
         .or_else(|| panic.downcast_ref::<&str>().map(|text| (*text).to_owned()))
         .unwrap_or_default();
     assert!(message.contains("JWT_AUTHORIZE_FROM_CLAIMS"), "{message}");
+}
+
+#[laravel::test(app = disabled)]
+async fn nothing_is_kept_in_hidden_context_when_switched_off(app: Application) -> laravel::Result<()> {
+    let token = jwt()
+        .await?
+        .mint_access_token(AccessTokenRequest::new("7").permissions(["posts.edit"]))
+        .await?
+        .token;
+    app.get("/api/hidden")
+        .token(&token)
+        .await
+        .assert_ok()
+        .assert_see("none");
+    Ok(())
+}
+
+#[laravel::test(app = enabled)]
+async fn the_hidden_grants_hold_no_rust_type_path(app: Application) -> laravel::Result<()> {
+    let token = jwt()
+        .await?
+        .mint_access_token(AccessTokenRequest::new("7").permissions(["posts.edit"]))
+        .await?
+        .token;
+    let response = app.get("/api/hidden").token(&token).await;
+    response.assert_ok().assert_see("posts.edit");
+    let body = response.text();
+    assert!(!body.contains("::") && !body.contains("Member"), "{body}");
+    Ok(())
 }
