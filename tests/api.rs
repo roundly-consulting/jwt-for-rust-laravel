@@ -60,6 +60,38 @@ fn claims_read_like_php() {
 }
 
 #[test]
+fn public_fields_set_directly_are_checked_too() {
+    let mut ttl = AccessTokenRequest::new("1");
+    ttl.ttl = Some(-30);
+    assert_eq!(ttl.invalid(), Some(InvalidRequest::Ttl));
+    let mut zero = AccessTokenRequest::new("1");
+    zero.ttl = Some(0);
+    assert_eq!(zero.invalid(), Some(InvalidRequest::Ttl));
+    let mut session = AccessTokenRequest::new("1");
+    session.session_id = Some(String::new());
+    assert_eq!(session.invalid(), Some(InvalidRequest::SessionId));
+    let mut none = AccessTokenRequest::new("1");
+    none.auth_methods = Some(Vec::new());
+    assert_eq!(none.invalid(), Some(InvalidRequest::AuthMethods));
+    let mut blank = AccessTokenRequest::new("1");
+    blank.auth_methods = Some(vec!["pwd".to_owned(), String::new()]);
+    assert_eq!(blank.invalid(), Some(InvalidRequest::AuthMethods));
+}
+
+#[laravel::test(app = create)]
+async fn a_mint_refuses_invalid_public_fields(app: Application) -> laravel::Result<()> {
+    let _ = &app;
+    let mut request = AccessTokenRequest::new("1");
+    request.ttl = Some(-30);
+    let error = jwt().await?.mint_access_token(request).await.unwrap_err();
+    assert!(
+        matches!(error, JwtError::InvalidRequest(InvalidRequest::Ttl)),
+        "{error:?}"
+    );
+    Ok(())
+}
+
+#[test]
 fn access_token_requests_report_their_first_invalid_value() {
     assert_eq!(AccessTokenRequest::new("1").ttl(0).invalid(), Some(InvalidRequest::Ttl));
     assert_eq!(

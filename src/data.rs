@@ -335,9 +335,24 @@ impl AccessTokenRequest {
         claims
     }
 
-    /// The first invalid value a builder was given, if any.
+    /// The first invalid value a builder was given, else the first invalid public field set
+    /// directly (a TTL under one second, an empty session id, no or an empty auth method).
     pub fn invalid(&self) -> Option<InvalidRequest> {
-        self.invalid
+        self.invalid.or_else(|| {
+            if self.ttl.is_some_and(|ttl| ttl < 1) {
+                Some(InvalidRequest::Ttl)
+            } else if self.session_id.as_deref().is_some_and(str::is_empty) {
+                Some(InvalidRequest::SessionId)
+            } else if self
+                .auth_methods
+                .as_ref()
+                .is_some_and(|methods| methods.is_empty() || methods.iter().any(String::is_empty))
+            {
+                Some(InvalidRequest::AuthMethods)
+            } else {
+                None
+            }
+        })
     }
 
     fn refuse(mut self, reason: InvalidRequest) -> Self {

@@ -8,6 +8,9 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 
 ### Fixed
 
+- An `AccessTokenRequest` whose public `ttl`, `session_id` or `auth_methods` field is set directly to an
+  invalid value is refused like the builders' (`InvalidRequest`), instead of minting `exp == iat`, `"sid":""`
+  or an empty `amr`.
 - A `jwt` guard keeps the token's grants in hidden context only while `JWT_AUTHORIZE_FROM_CLAIMS` is on,
   and keys them by an opaque user-type id instead of a Rust type path (queued jobs carry hidden context).
 - `jwt()`, the guards' lookups and `JwtManager::current()` / `from_config()` return an error
