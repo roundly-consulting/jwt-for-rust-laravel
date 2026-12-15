@@ -1,8 +1,9 @@
 use std::sync::Arc;
 
 use crypto_for_rust_laravel::jose::JsonObject;
-use crypto_for_rust_laravel::signature::keys::{HmacSecret, RsaKey};
+use crypto_for_rust_laravel::signature::keys::RsaKey;
 use package_toolkit_for_rust_laravel::async_trait;
+use package_toolkit_for_rust_laravel::config::Secret;
 
 use crate::actions::{
     CheckRevocation, DenyToken, IssueServiceToken, MintAccessToken, MintChallengeToken, MintEmailVerifyToken,
@@ -24,7 +25,7 @@ pub struct JwtManager {
     settings: Arc<Settings>,
     keys: Arc<KeyRepository>,
     denylist: Option<Arc<dyn Denylist>>,
-    unknown_issuer_secret: Arc<HmacSecret>,
+    unknown_issuer_secret: Arc<Secret>,
 }
 
 impl std::fmt::Debug for JwtManager {
@@ -80,8 +81,10 @@ impl JwtManager {
         keys: KeyRepository,
         denylist: Option<Arc<dyn Denylist>>,
     ) -> Result<Self, JwtError> {
-        // Burns an HMAC for a service token from an unknown issuer; never leaves the manager.
-        let unknown_issuer_secret = HmacSecret::generate(32).map_err(|error| JwtError::Framework(error.into()))?;
+        // Burns an HMAC for a service token from an unknown issuer; never leaves the manager. Kept
+        // as text and checked per call like a known issuer's secret, so both paths do the same work.
+        let unknown_issuer_secret =
+            Secret::new(crypto_for_rust_laravel::random::token(64).map_err(|error| JwtError::Framework(error.into()))?);
         Ok(Self {
             settings: Arc::new(settings),
             keys: Arc::new(keys),

@@ -5,6 +5,8 @@ use crypto_for_rust_laravel::jose::Json;
 use crypto_for_rust_laravel::signature::Algorithm;
 use crypto_for_rust_laravel::signature::keys::HmacSecret;
 
+use package_toolkit_for_rust_laravel::config::Secret;
+
 use crate::actions::issue_service_token::{hmac, shared_secret};
 use crate::claims::Claims;
 use crate::config::ServiceSettings;
@@ -16,11 +18,11 @@ use crate::jose::{Decoder, Key, MAX_ENCODED_BYTES};
 pub struct VerifyServiceToken {
     settings: Arc<ServiceSettings>,
     leeway: i64,
-    unknown_issuer_secret: Arc<HmacSecret>,
+    unknown_issuer_secret: Arc<Secret>,
 }
 
 impl VerifyServiceToken {
-    pub(crate) fn new(settings: Arc<ServiceSettings>, leeway: i64, unknown_issuer_secret: Arc<HmacSecret>) -> Self {
+    pub(crate) fn new(settings: Arc<ServiceSettings>, leeway: i64, unknown_issuer_secret: Arc<Secret>) -> Self {
         Self {
             settings,
             leeway,
@@ -48,7 +50,16 @@ impl VerifyServiceToken {
             return Err(JwtError::MalformedToken(MalformedToken::TooLong));
         }
         let issuer_secret = self.issuer_secret(token)?;
-        let key = issuer_secret.as_ref().unwrap_or(&self.unknown_issuer_secret);
+        // An unknown issuer's random key goes through the same `hmac()` check a known issuer's
+        // secret does (PHP: `hmac($this->unknownIssuerSecret)`), so the two paths cost the same.
+        let unknown;
+        let key = match issuer_secret.as_ref() {
+            Some(secret) => secret,
+            None => {
+                unknown = hmac(self.unknown_issuer_secret.expose())?;
+                &unknown
+            }
+        };
         let claims = Decoder.decode(
             token,
             Key::Hmac(key),
@@ -75,16 +86,16 @@ impl VerifyServiceToken {
     }
 
     /// The shared secret, or the token's issuer's secret (`None` for an unknown issuer).
-    fn issuer_secret(&self, token: &str) -> Result<Option<Arc<HmacSecret>>, JwtError> {
+    fn issuer_secret(&self, token: &str) -> Result<Option<HmacSecret>, JwtError> {
         if self.settings.secrets.is_empty() {
-            return shared_secret(&self.settings).map(|secret| Some(Arc::new(secret)));
+            return shared_secret(&self.settings).map(Some);
         }
         let issuer = unverified_issuer(token)?;
         self.settings
             .secrets
             .iter()
             .find(|(known, _)| *known == issuer)
-            .map(|(_, secret)| hmac(secret.expose()).map(Arc::new))
+            .map(|(_, secret)| hmac(secret.expose()))
             .transpose()
     }
 }
