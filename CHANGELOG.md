@@ -6,6 +6,10 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 
 ## Unreleased
 
+### Changed
+
+- Builds on Laravel Rust 0.3 (`laravel-rust = "0.3"`).
+
 ### Fixed
 
 - In per-issuer mode a service token from an unknown issuer runs its random key through the same secret
