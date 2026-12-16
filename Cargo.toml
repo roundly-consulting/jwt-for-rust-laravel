@@ -15,18 +15,18 @@ categories = ["authentication", "web-programming", "cryptography"]
 include = ["src/**", "resources/**", "Cargo.toml", "README.md", "LICENSE.md", "CHANGELOG.md"]
 
 [dependencies]
-crypto-for-rust-laravel = { version = "0.1", path = "../crypto-for-rust-laravel" }
+crypto-for-rust-laravel = { version = "0.1" }
 laravel-rust = { version = "0.3", default-features = false }
-package-toolkit-for-rust-laravel = { version = "0.1", path = "../package-toolkit-for-rust-laravel" }
+package-toolkit-for-rust-laravel = { version = "0.1" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["fs", "io-util", "rt", "sync"] }
 
 [dev-dependencies]
-crypto-for-rust-laravel = { version = "0.1", path = "../crypto-for-rust-laravel", features = ["testing"] }
+crypto-for-rust-laravel = { version = "0.1", features = ["testing"] }
 laravel-rust = { version = "0.3", default-features = false }
-testing-for-rust-laravel = { version = "0.1", path = "../testing-for-rust-laravel" }
+testing-for-rust-laravel = { version = "0.1" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints.rust]
