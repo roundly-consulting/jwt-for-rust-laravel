@@ -287,7 +287,7 @@ impl<U: JwtUser> JwtGuard<U> {
 impl<U: JwtUser> RequestGuard for JwtGuard<U> {
     type User = U;
 
-    async fn user(&self, request: &Request) -> laravel::Result<Option<U>> {
+    async fn user(&self, request: &mut Request) -> laravel::Result<Option<U>> {
         Ok(self.resolve(request).await?.map(|(user, _)| user))
     }
 }
@@ -485,14 +485,10 @@ impl ServiceGuard {
     /// Fails as the guard does, on a misconfiguration.
     pub async fn claims(request: &Request) -> laravel::Result<Option<Claims>> {
         let guard = package_toolkit_for_rust_laravel::app::resolve::<Self>().await?;
-        Ok(guard.user(request).await?.map(|identity| identity.claims))
+        Ok(guard.resolve(request).await?.map(|identity| identity.claims))
     }
-}
 
-impl RequestGuard for ServiceGuard {
-    type User = ServiceIdentity;
-
-    async fn user(&self, request: &Request) -> laravel::Result<Option<ServiceIdentity>> {
+    async fn resolve(&self, request: &Request) -> laravel::Result<Option<ServiceIdentity>> {
         let Some(token) = request.bearer_token() else {
             return Ok(None);
         };
@@ -500,6 +496,14 @@ impl RequestGuard for ServiceGuard {
             authenticate_service(check, &token).await
         })
         .await
+    }
+}
+
+impl RequestGuard for ServiceGuard {
+    type User = ServiceIdentity;
+
+    async fn user(&self, request: &mut Request) -> laravel::Result<Option<ServiceIdentity>> {
+        self.resolve(request).await
     }
 }
 

@@ -4,6 +4,15 @@ All notable changes to `jwt-for-rust-laravel` are documented in this file. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- Builds on Laravel Rust 0.4 (`laravel-rust = "0.4"`) and the 0.2 releases of `package-toolkit-for-rust-laravel`,
+  `crypto-for-rust-laravel` (now on `aws-lc-rs`) and `testing-for-rust-laravel`.
+- **Breaking:** `JwtGuard::user` and `ServiceGuard::user` take `&mut Request`, as Laravel Rust 0.4's
+  `RequestGuard` does. `JwtGuard::claims(&request)` and `ServiceGuard::claims(&request)` still take `&Request`.
+
 ## 0.1.0 - 2026-12-16
 
 ### Changed
